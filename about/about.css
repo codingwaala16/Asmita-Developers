@@ -1,0 +1,873 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: #172b33;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   2. NAVBAR
+===================================== */
+
+.navbar {
+    width: 100%;
+    height: 90px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 20px rgba(0,0,0,0.07);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+
+    margin: auto;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* LOGO */
+
+.logo img {
+    width: 235px;
+    height: 75px;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #073f4d;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a:not(.quote-btn)::after {
+    content: "";
+
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #f47b08;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f47b08;
+}
+
+
+/* QUOTE BUTTON */
+
+.nav-links .quote-btn {
+    background: #f47b08;
+    color: white;
+
+    padding: 14px 23px;
+
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.nav-links .quote-btn:hover {
+    background: #d96600;
+    color: white;
+}
+
+
+/* MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+
+    width: 26px;
+    height: 3px;
+
+    background: #073f4d;
+
+    margin: 5px;
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   3. ABOUT HERO
+===================================== */
+
+.about-hero {
+    min-height: 250px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 50px 7%;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 45, 59, 0.96),
+            rgba(3, 45, 59, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.about-hero-content {
+    max-width: 1300px;
+    width: 100%;
+    margin: auto;
+}
+
+.about-hero-content > p:first-child {
+    color: #ffab57;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+}
+
+.about-hero h1 {
+    font-size: 48px;
+    color: #ffffff;
+
+    font-weight: 800;
+}
+
+.about-hero h1 span {
+    color: #ff922e;
+}
+
+.about-hero .hero-text {
+    color: #e1eaed;
+
+    font-size: 16px;
+
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   4. ABOUT MAIN SECTION
+===================================== */
+
+.about-section {
+    width: 100%;
+    padding: 90px 5%;
+    background: #ffffff;
+}
+
+.about-container {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.05fr;
+
+    gap: 65px;
+
+    align-items: center;
+}
+
+
+/* =====================================
+   5. LEFT SIDE IMAGE
+===================================== */
+
+.about-image {
+    height: 490px;
+
+    position: relative;
+
+    border-radius: 14px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+    display: block;
+}
+
+
+/* IMAGE ACCENT */
+
+.about-image::before {
+    content: "";
+
+    position: absolute;
+
+    top: -12px;
+    left: -12px;
+
+    width: 100px;
+    height: 100px;
+
+    border-top: 5px solid #f47b08;
+    border-left: 5px solid #f47b08;
+
+    border-radius: 14px 0 0 0;
+}
+
+
+/* IMAGE EXPERIENCE BOX */
+
+.image-label {
+    position: absolute;
+
+    bottom: 25px;
+    left: -20px;
+
+    background: #073f4d;
+    color: white;
+
+    padding: 20px 26px;
+
+    border-left: 5px solid #f47b08;
+
+    border-radius: 5px;
+}
+
+.image-label span {
+    display: block;
+
+    color: #ff922e;
+
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.image-label p {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+
+/* =====================================
+   6. RIGHT SIDE CONTENT
+===================================== */
+
+.about-content {
+    width: 100%;
+}
+
+.section-tag {
+    color: #f47b08;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 14px;
+}
+
+
+/* HEADING */
+
+.about-content > h2 {
+    color: #073f4d;
+
+    font-size: 46px;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    margin-bottom: 28px;
+}
+
+.about-content > h2 span {
+    color: #f47b08;
+}
+
+
+/* =====================================
+   7. ABOUT TABS
+===================================== */
+
+.about-tabs {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 27px;
+
+    border-bottom: 1px solid #e1e6e8;
+
+    padding-bottom: 15px;
+}
+
+.tab-btn {
+    padding: 12px 17px;
+
+    border: 1px solid #dfe5e7;
+
+    background: #ffffff;
+
+    border-radius: 30px;
+
+    color: #173b46;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.tab-btn:hover {
+    border-color: #f47b08;
+    color: #f47b08;
+}
+
+.tab-btn.active {
+    background: #f47b08;
+
+    border-color: #f47b08;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(244,123,8,0.18);
+}
+
+
+/* =====================================
+   8. TAB CONTENT
+===================================== */
+
+.tab-content {
+    display: none;
+
+    animation: fadeContent 0.35s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeContent {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* CONTENT HEADING */
+
+.tab-content h3 {
+    font-size: 21px;
+    font-weight: 800;
+
+    color: #073f4d;
+
+    margin-bottom: 14px;
+}
+
+
+/* CONTENT PARAGRAPH */
+
+.tab-content p {
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    color: #637177;
+
+    margin-bottom: 13px;
+}
+
+.tab-content p strong {
+    color: #073f4d;
+}
+
+
+/* VISION MISSION DIVIDER */
+
+.content-divider {
+    width: 45px;
+    height: 3px;
+
+    background: #f47b08;
+
+    margin: 24px 0;
+}
+
+
+/* =====================================
+   9. WHY WORK WITH US
+===================================== */
+
+.why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.why-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 17px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid #edf0f1;
+}
+
+.why-item > span {
+    min-width: 38px;
+    height: 38px;
+
+    background: #fff1e3;
+
+    color: #f47b08;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.why-item h4 {
+    color: #073f4d;
+
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.why-item p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   10. CONTACT BUTTON
+===================================== */
+
+.about-btn {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 27px;
+
+    padding: 15px 23px;
+
+    background: #073f4d;
+    color: white;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.about-btn span {
+    color: #ff922e;
+    font-size: 20px;
+}
+
+.about-btn:hover {
+    background: #f47b08;
+    transform: translateY(-3px);
+}
+
+.about-btn:hover span {
+    color: white;
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+.footer {
+    background: #052f3b;
+    color: white;
+
+    padding: 45px 5% 18px;
+}
+
+.footer-content {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+
+    gap: 45px;
+
+    padding-bottom: 35px;
+}
+
+.footer-logo img {
+    width: 220px;
+    max-width: 100%;
+}
+
+.footer-logo p {
+    font-size: 12px;
+    color: #bdced1;
+    margin-top: 10px;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer h3 {
+    font-size: 16px;
+    color: #ff922e;
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-contact p {
+    font-size: 13px;
+    color: #d1dfe1;
+}
+
+.footer-links a:hover {
+    color: #ff922e;
+}
+
+.copyright {
+    max-width: 1250px;
+    margin: auto;
+
+    text-align: center;
+
+    border-top: 1px solid #ffffff25;
+
+    padding-top: 17px;
+
+    color: #b6c8cb;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   12. TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1050px) {
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .logo img {
+        width: 190px;
+    }
+
+    .about-container {
+        gap: 35px;
+    }
+
+    .about-content > h2 {
+        font-size: 39px;
+    }
+
+    .about-tabs {
+        gap: 7px;
+    }
+
+    .tab-btn {
+        padding: 11px 12px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================
+   13. MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 75px;
+    }
+
+    .nav-container {
+        padding: 0 18px;
+    }
+
+    .logo img {
+        width: 180px;
+        height: 65px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 75px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 20px;
+
+        background: white;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 20px;
+
+        box-shadow: 0 10px 20px #0002;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        color: #073f4d;
+    }
+
+    .nav-links .quote-btn {
+        text-align: center;
+    }
+
+
+    /* ABOUT HERO */
+
+    .about-hero {
+        min-height: 220px;
+        padding: 45px 22px;
+    }
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-hero .hero-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* ABOUT SECTION */
+
+    .about-section {
+        padding: 55px 22px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 42px;
+    }
+
+
+    /* IMAGE */
+
+    .about-image {
+        height: 300px;
+        margin-left: 10px;
+        margin-right: 5px;
+    }
+
+    .image-label {
+        left: -10px;
+        bottom: 15px;
+        padding: 14px 20px;
+    }
+
+    .image-label span {
+        font-size: 28px;
+    }
+
+
+    /* CONTENT */
+
+    .about-content > h2 {
+        font-size: 36px;
+        margin-bottom: 22px;
+    }
+
+
+    /* TABS */
+
+    .about-tabs {
+        display: flex;
+
+        gap: 8px;
+
+        overflow-x: auto;
+        padding-bottom: 15px;
+
+        scrollbar-width: thin;
+    }
+
+    .tab-btn {
+        flex-shrink: 0;
+        padding: 11px 15px;
+        font-size: 11px;
+    }
+
+
+    /* TAB TEXT */
+
+    .tab-content h3 {
+        font-size: 19px;
+    }
+
+    .tab-content p {
+        font-size: 13px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-logo {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =====================================
+   14. SMALL MOBILE
+===================================== */
+
+@media (max-width: 420px) {
+
+    .about-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-content > h2 {
+        font-size: 32px;
+    }
+
+    .about-image {
+        height: 260px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-logo {
+        grid-column: auto;
+    }
+
+}

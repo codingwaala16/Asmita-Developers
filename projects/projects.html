@@ -1,0 +1,287 @@
+
+<!-- ================= PROJECTS SECTION ================= -->
+
+<section class="projects-section">
+
+    <div class="projects-showcase">
+
+        <!-- LEFT CONTENT -->
+        <div class="projects-intro">
+
+            <div class="projects-label">
+                <span></span>
+                OUR PROJECTS
+            </div>
+
+            <h2>
+                Our Notable
+                <span>Projects.</span>
+            </h2>
+
+            <p>
+                A glimpse of our successful projects that showcase
+                our commitment to quality, innovation and excellence.
+            </p>
+
+            <a href="#contact" class="view-all-projects">
+                View All Projects
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- RIGHT PROJECT CAROUSEL -->
+        <div class="projects-carousel">
+
+            <button class="project-nav project-prev"
+                    type="button"
+                    aria-label="Previous projects">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <div class="projects-viewport">
+
+                <div class="projects-track">
+
+                    <!-- PROJECT 1 -->
+                    <div class="project-card"
+                         data-project="0"
+                         data-category="residential">
+
+                        <div class="project-image">
+                            <img src="../images/project-1.png"
+                                 alt="Asmita Heights">
+
+                            <span class="project-status ongoing">Ongoing</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-house"></i>
+                                <span>Residential Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 2 -->
+                    <div class="project-card"
+                         data-project="1"
+                         data-category="commercial">
+
+                        <div class="project-image">
+                            <img src="../images/project-2.png"
+                                 alt="Asmita Business Park">
+
+                            <span class="project-status completed">Completed</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-building"></i>
+                                <span>Commercial Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 3 -->
+                    <div class="project-card"
+                         data-project="2"
+                         data-category="residential">
+
+                        <div class="project-image">
+                            <img src="../images/project-3.png"
+                                 alt="Asmita Greens">
+
+                            <span class="project-status ongoing">Ongoing</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-city"></i>
+                                <span>Residential Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 4 -->
+                    <div class="project-card"
+                         data-project="3"
+                         data-category="commercial">
+
+                        <div class="project-image">
+                            <img src="../images/project-4.png"
+                                 alt="Asmita Trade Centre">
+
+                            <span class="project-status completed">Completed</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-building"></i>
+                                <span>Commercial Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 5 -->
+                    <div class="project-card"
+                         data-project="4"
+                         data-category="residential">
+
+                        <div class="project-image">
+                            <img src="../images/project-5.png"
+                                 alt="Asmita Residency">
+
+                            <span class="project-status ongoing">Ongoing</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-house"></i>
+                                <span>Residential Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 6 -->
+                    <div class="project-card"
+                         data-project="5"
+                         data-category="industrial">
+
+                        <div class="project-image">
+                            <img src="../images/project-6.png"
+                                 alt="Asmita Industrial Hub">
+
+                            <span class="project-status completed">Completed</span>
+                            <div class="project-card-overlay"></div>
+
+                            <div class="project-card-info">
+                                <i class="fa-solid fa-industry"></i>
+                                <span>Industrial Project</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="project-nav project-next"
+                    type="button"
+                    aria-label="Next projects">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROJECT DETAILS POPUP ================= -->
+
+<div class="project-modal" id="projectModal" aria-hidden="true">
+
+    <div class="project-modal-overlay"></div>
+
+    <div class="project-modal-box" role="dialog" aria-modal="true">
+
+        <button class="modal-close" id="modalClose"
+                type="button" aria-label="Close popup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- LEFT IMAGE GALLERY -->
+        <div class="modal-gallery">
+
+            <div class="modal-main-image">
+
+                <img id="modalMainImage" src="" alt="Project Image">
+
+                <button class="gallery-arrow gallery-prev"
+                        id="galleryPrev" type="button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <button class="gallery-arrow gallery-next"
+                        id="galleryNext" type="button">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+            <div class="modal-thumbnails" id="modalThumbnails"></div>
+
+        </div>
+
+        <!-- RIGHT PROJECT CONTENT -->
+        <div class="modal-project-content">
+
+            <div class="modal-project-label">
+                <span></span>
+                <span id="modalCategory">RESIDENTIAL PROJECT</span>
+            </div>
+
+            <h2 id="modalProjectName">Asmita Heights</h2>
+
+            <p class="modal-tagline" id="modalTagline">
+                Modern Homes for a Better Lifestyle
+            </p>
+
+            <div class="modal-orange-line"></div>
+
+            <!-- PROJECT DETAILS -->
+            <div class="modal-project-stats">
+
+                <div class="modal-stat">
+                    <i class="fa-solid fa-building"></i>
+                    <strong id="modalStructure">G + 7 Floors</strong>
+                </div>
+
+                <div class="modal-stat">
+                    <i class="fa-solid fa-house"></i>
+                    <strong id="modalType">Residential Project</strong>
+                </div>
+
+                <div class="modal-stat">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <strong id="modalLocation">Malad (W), Mumbai</strong>
+                </div>
+
+            </div>
+
+            <!-- HIGHLIGHTS -->
+            <div class="modal-highlights">
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Contemporary Architecture</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Well-Planned Layouts</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>High-Quality Construction</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Excellent Location Connectivity</span>
+                </div>
+
+            </div>
+
+            <a href="#contact" class="explore-project-btn">
+                Explore Project
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= PROJECT POPUP JAVASCRIPT ================= -->
+
+
+
+<!-- ================= END PROJECTS SECTION ================= -->

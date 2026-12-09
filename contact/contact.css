@@ -1,0 +1,635 @@
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.contact-section {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    padding: 55px 3.5%;
+
+    background-color: #071722;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 20, 30, 0.02) 0%,
+            rgba(5, 20, 30, 0.08) 15%,
+            rgba(5, 20, 30, 0.88) 25%,
+            #022027 38%,
+            #003B49 100%
+        ),
+        url("../images/contact.png");
+
+    background-repeat: no-repeat;
+    background-position: center, left center;
+    background-size: 100% 100%, 100% 100%;
+
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.contact-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1550px;
+
+    margin: 0 auto;
+    padding-left: 15%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(230px, 0.85fr)
+        minmax(360px, 1.2fr)
+        minmax(300px, 1.1fr);
+
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* =========================================
+   LEFT CONTACT INFORMATION
+========================================= */
+
+.contact-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.contact-heading-label {
+    color: #FFC928;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+}
+
+
+.contact-info h2 {
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    margin: 0 0 18px;
+}
+
+.contact-info h2 span {
+    color: #FFC928;
+}
+
+
+.contact-intro {
+    color: #E0E7EC;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION ITEMS
+========================================= */
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.contact-info-icon {
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #FFC928;
+    font-size: 23px;
+
+    background: rgba(255, 201, 40, 0.08);
+    border-radius: 50%;
+}
+
+.contact-info-text {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-info-text h4 {
+    color: #FFC928;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+
+    margin: 0 0 2px;
+}
+
+.contact-info-text a {
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 1.6;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-info-text a:hover {
+    color: #FFC928;
+}
+
+
+/* =========================================
+   MIDDLE FORM AREA
+========================================= */
+
+.contact-form-area {
+    width: 100%;
+    min-width: 0;
+}
+
+.contact-form {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* FORM ROW */
+
+.form-row {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+
+    display: block;
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: rgba(255,255,255,0.055);
+
+    border: 1px solid rgba(255,255,255,0.38);
+    border-radius: 9px;
+
+    outline: none;
+
+    color: #ffffff;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* INPUT HEIGHT */
+
+.contact-form input,
+.contact-form select {
+    height: 52px;
+}
+
+
+/* SELECT DROPDOWN */
+
+.contact-form select {
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.contact-form select option {
+    background: #142630;
+    color: #ffffff;
+}
+
+
+/* TEXTAREA */
+
+.contact-form textarea {
+    min-height: 155px;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #E0E5E8;
+}
+
+
+/* INPUT FOCUS */
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #FFC928;
+
+    box-shadow:
+        0 0 0 3px rgba(255,201,40,0.10);
+}
+
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
+
+.whatsapp-submit {
+    width: 100%;
+    min-height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: #FFC928;
+    color: #101820;
+
+    border: 1px solid #FFC928;
+    border-radius: 10px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.whatsapp-submit i {
+    font-size: 23px;
+}
+
+.whatsapp-submit:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   RIGHT MAP AREA
+========================================= */
+
+.contact-map-area {
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px;
+
+    background: #ffffff;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+
+/* MAP FRAME */
+
+.contact-map {
+    width: 100%;
+    height: 300px;
+
+    overflow: hidden;
+    border-radius: 13px;
+}
+
+.contact-map iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+
+/* =========================================
+   MAP LINK
+========================================= */
+
+.map-link {
+    min-height: 65px;
+
+    padding: 10px 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    text-decoration: none;
+
+    color: #111820;
+    background: #ffffff;
+
+    transition: all 0.3s ease;
+}
+
+.map-link-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.map-link-left i {
+    color: #E7A900;
+    font-size: 27px;
+}
+
+.map-link-left span {
+    color: #111820;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.map-link-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFF5D5;
+    color: #111820;
+
+    border-radius: 50%;
+
+    transition: all 0.3s ease;
+}
+
+.map-link:hover .map-link-icon {
+    background: #FFC928;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1450px) {
+
+    .contact-section {
+        min-height: 590px;
+    }
+
+    .contact-container {
+        padding-left: 13%;
+
+        grid-template-columns:
+            minmax(210px, 0.85fr)
+            minmax(320px, 1.2fr)
+            minmax(270px, 1.1fr);
+
+        gap: 18px;
+    }
+
+    .contact-info h2 {
+        font-size: 30px;
+    }
+
+    .contact-map {
+        height: 260px;
+    }
+
+    .contact-form textarea {
+        min-height: 125px;
+    }
+
+}
+
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1150px) {
+
+    .contact-section {
+        padding: 45px 4%;
+        background-image:
+            linear-gradient(
+                rgba(5,20,30,0.90),
+                rgba(5,20,30,0.95)
+            ),
+            url("../images/contact-construction.png");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .contact-container {
+        padding-left: 0;
+
+        grid-template-columns:
+            1fr 1.2fr;
+
+        gap: 35px;
+    }
+
+    .contact-map-area {
+        grid-column: 1 / -1;
+        max-width: 650px;
+        justify-self: center;
+    }
+
+    .contact-info h2 {
+        font-size: 34px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 750px) {
+
+    .contact-section {
+        padding: 45px 5%;
+        min-height: auto;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .contact-info {
+        max-width: 600px;
+    }
+
+    .contact-info h2 {
+        font-size: 32px;
+    }
+
+    .contact-form-area {
+        max-width: 600px;
+    }
+
+    .contact-map-area {
+        width: 100%;
+        max-width: 600px;
+        grid-column: auto;
+    }
+
+    .contact-map {
+        height: 250px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 500px) {
+
+    .contact-section {
+        padding: 38px 5%;
+    }
+
+    .contact-heading-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .contact-info h2 {
+        font-size: 28px;
+    }
+
+    .contact-intro {
+        font-size: 13px;
+    }
+
+    .contact-info-item {
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .contact-info-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .contact-info-text a {
+        font-size: 11px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form select {
+        height: 49px;
+    }
+
+    .contact-form textarea {
+        min-height: 120px;
+    }
+
+    .whatsapp-submit {
+        min-height: 53px;
+        font-size: 13px;
+    }
+
+    .contact-map {
+        height: 220px;
+    }
+
+    .map-link-left span {
+        font-size: 13px;
+    }
+
+}
+
+
+/* REDUCE COMPLETE CONTACT SECTION HEIGHT */
+
+.contact-section {
+    min-height: 0 !important;
+    height: 500px !important;
+    padding: 25px 3.5% !important;
+}
+
+.contact-container {
+    min-height: 100% !important;
+    height: 100%;
+    align-items: center;
+}
+
+.contact-map {
+    height: 220px !important;
+}
+
+.contact-form {
+    gap: 10px;
+    padding: 20px;
+}
+
+.contact-form textarea {
+    min-height: 100px;
+}

@@ -1,0 +1,434 @@
+
+/* ========================================
+   TEAM SECTION - ASMlTA DEVELOPERS
+======================================== */
+
+.team-wrapper {
+    width: 100%;
+    padding: 100px 0 85px;
+    background: #ffffff;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.team-container {
+    width: 90%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.team-heading {
+    text-align: center;
+    margin: 0 auto 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-label span {
+    display: none;
+}
+.team-heading h2 {
+    font-size: clamp(34px, 4vw, 5px);
+    line-height: 1.15;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+.team-heading h2 span {
+    color: #ff7900;
+}
+
+.team-heading p {
+    max-width: 750px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #687080;
+    text-align: center;
+margin: 0 auto;
+}
+
+
+/* ========================================
+   CAROUSEL LAYOUT
+======================================== */
+
+.team-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.team-viewport {
+    width: 100%;
+    overflow: hidden;
+    margin: 0 55px;
+}
+
+.team-track {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+
+/* ========================================
+   TEAM CARD
+======================================== */
+
+.team-card {
+    flex: 0 0 calc((100% - 75px) / 4);
+    min-width: 0;
+    background: #ffffff;
+    border-radius: 17px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.13);
+}
+
+
+/* ========================================
+   TEAM IMAGE
+======================================== */
+
+.team-image {
+    width: 100%;
+    height: 275px;
+    position: relative;
+    overflow: hidden;
+    background: #f1f1f1;
+}
+
+.team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-image img {
+    transform: scale(1.06);
+}
+
+
+/* Experience Badge */
+
+.experience-badge {
+    position: absolute;
+    top: 1px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 70px;
+    min-height: 70px;
+    padding: 9px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ff7900, #ed5b00);
+    color: #ffffff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(255, 121, 0, 0.25);
+}
+
+.experience-badge i {
+    font-size: 17px;
+}
+
+.experience-badge span {
+    line-height: 1.2;
+}
+
+
+/* ========================================
+   TEAM INFORMATION
+======================================== */
+
+.team-info {
+    padding: 22px 24px 25px;
+    background: #ffffff;
+}
+
+.team-info h3 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #17243a;
+    margin: 0 0 7px;
+}
+
+.team-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ed7000;
+    margin: 0;
+}
+
+.team-line {
+    width: 60px;
+    height: 3px;
+    background: #ff7900;
+    margin: 15px 0 17px;
+    border-radius: 5px;
+}
+
+
+/* Description */
+
+.team-description {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: 75px;
+}
+
+.team-description i {
+    color: #ff7900;
+    font-size: 26px;
+    margin-top: 3px;
+    min-width: 28px;
+}
+
+.team-description p {
+    color: #505968;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ========================================
+   CAROUSEL ARROWS
+======================================== */
+
+.team-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    color: #17243a;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.team-prev {
+    left: -55px;
+}
+
+.team-next {
+    right: -55px;
+}
+
+.team-arrow:hover {
+    background: #ff7900;
+    border-color: #ff7900;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(255, 121, 0, 0.25);
+}
+
+.team-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   PAGINATION DOTS
+======================================== */
+
+.team-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 38px;
+}
+
+.team-dot {
+    width: 12px;
+    height: 12px;
+    background: #dddddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.team-dot.active {
+    width: 14px;
+    height: 14px;
+    background: #ff7900;
+    box-shadow: 0 0 0 4px rgba(255, 121, 0, 0.12);
+}
+
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .team-card {
+        flex: 0 0 calc((100% - 25px) / 2);
+    }
+
+    .team-image {
+        height: 300px;
+    }
+
+    .team-heading {
+        margin-bottom: 40px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .team-wrapper {
+        padding: 65px 0 60px;
+    }
+
+    .team-container {
+        width: 88%;
+    }
+
+    .team-heading {
+        margin-bottom: 30px;
+    }
+
+    .team-label {
+        font-size: 12px;
+        letter-spacing: 3px;
+        gap: 12px;
+    }
+
+    .team-label span {
+        width: 40px;
+    }
+
+    .team-heading h2 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .team-heading p {
+        font-size: 14px;
+    }
+
+    .team-viewport {
+        margin: 0 15px;
+    }
+
+    .team-track {
+        gap: 15px;
+    }
+
+    .team-card {
+        flex: 0 0 100%;
+    }
+
+    .team-image {
+        height: 310px;
+    }
+
+    .team-info {
+        padding: 20px;
+    }
+
+    .team-info h3 {
+        font-size: 20px;
+    }
+
+    .team-description p {
+        font-size: 14px;
+    }
+
+    .team-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .team-prev {
+        left: -16px;
+    }
+
+    .team-next {
+        right: -16px;
+    }
+
+    .team-pagination {
+        margin-top: 28px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .team-heading h2 {
+        font-size: 28px;
+    }
+
+    .team-image {
+        height: 260px;
+    }
+
+    .team-info {
+        padding: 17px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .team-card,
+    .team-image img,
+    .team-track,
+    .team-arrow,
+    .team-dot {
+        transition: none;
+    }
+
+}

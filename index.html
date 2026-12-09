@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Asmita Developers | Building Dreams</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- ALL SECTION CSS -->
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="about/about.css">
+    <link rel="stylesheet" href="projects/projects.css">
+    <link rel="stylesheet" href="process/process.css">
+    <link rel="stylesheet" href="team/team.css">
+    <link rel="stylesheet" href="contact/contact.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .page-section {
+            width: 100%;
+            display: block;
+        }
+
+        .loading-message {
+            padding: 40px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .load-error {
+            padding: 25px;
+            color: #b00020;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HOME SECTION -->
+    <div id="home" class="page-section">
+        <p class="loading-message">Loading Home...</p>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <div id="about" class="page-section">
+        <p class="loading-message">Loading About Us...</p>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <div id="projects" class="page-section">
+        <p class="loading-message">Loading Projects...</p>
+    </div>
+
+
+  <!-- PROCESS SECTION -->
+    <div id="process" class="page-section">
+        <p class="loading-message">Loading Process...</p>
+    </div>
+
+
+    <!-- TEAM SECTION -->
+    <div id="team" class="page-section">
+        <p class="loading-message">Loading Team...</p>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="page-section">
+        <p class="loading-message">Loading Contact...</p>
+    </div>
+
+
+    <!-- AUTOMATIC HTML LOADER -->
+    <script>
+
+// ================= AUTOMATIC HTML LOADER =================
+
+const sections = [
+  {
+    id: "home",
+    file: "home/home.html",
+    selectors: [".navbar", ".hero", ".hero-stats"]
+},
+
+    {
+        id: "about",
+        file: "about/about.html",
+        selectors: [".about-wrapper"]
+    },
+    {
+        id: "projects",
+        file: "projects/projects.html",
+        selectors: null
+    },
+
+        {
+        id: "process",
+        file: "process/process.html",
+        selectors: null
+    },
+
+    {
+        id: "team",
+        file: "team/team.html",
+        selectors: null
+    },
+    {
+        id: "contact",
+        file: "contact/contact.html",
+        selectors: null
+    }
+];
+
+
+// ================= FIX IMAGE AND LINK PATHS =================
+
+function fixPaths(element, folder) {
+
+    const baseURL = new URL(folder, document.baseURI);
+
+    // Fix src and poster paths
+    element.querySelectorAll("[src], [poster]").forEach(el => {
+
+        ["src", "poster"].forEach(attr => {
+
+            const value = el.getAttribute(attr);
+
+            if (
+                value &&
+                !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
+            ) {
+                el.setAttribute(
+                    attr,
+                    new URL(value, baseURL).href
+                );
+            }
+
+        });
+
+    });
+
+
+    // Fix data-image paths
+    element.querySelectorAll("[data-image]").forEach(el => {
+
+        const value = el.getAttribute("data-image");
+
+        if (
+            value &&
+            !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
+        ) {
+            el.setAttribute(
+                "data-image",
+                new URL(value, baseURL).href
+            );
+        }
+
+    });
+
+
+    // Fix srcset paths
+    element.querySelectorAll("[srcset]").forEach(el => {
+
+        const srcset = el.getAttribute("srcset");
+
+        el.setAttribute(
+            "srcset",
+            srcset.split(",").map(item => {
+
+                const parts = item.trim().split(/\s+/);
+
+                if (
+                    parts[0] &&
+                    !/^(https?:|data:|\/\/)/i.test(parts[0])
+                ) {
+                    parts[0] = new URL(
+                        parts[0],
+                        baseURL
+                    ).href;
+                }
+
+                return parts.join(" ");
+
+            }).join(", ")
+        );
+
+    });
+
+
+    // Fix internal navigation links
+    element.querySelectorAll("a[href]").forEach(link => {
+
+        let href = link.getAttribute("href");
+
+        const routes = {
+            "home.html": "#home",
+            "about.html": "#about",
+            "projects.html": "#projects",
+            "process.html": "#process",
+            "team.html": "#team",
+            "contact.html": "#contact"
+        };
+
+        if (!href) return;
+
+        const cleanHref = href.split("#")[0].split("/").pop();
+
+        if (routes[cleanHref]) {
+            link.setAttribute("href", routes[cleanHref]);
+        }
+
+        if (href === "#projects.html") {
+            link.setAttribute("href", "#projects");
+        }
+
+    });
+
+}
+
+
+// ================= LOAD EACH HTML SECTION =================
+
+async function loadSection(section) {
+
+    const container = document.getElementById(section.id);
+
+    if (!container) {
+        console.error("Container not found:", section.id);
+        return;
+    }
+
+    try {
+
+        const response = await fetch(section.file);
+
+        if (!response.ok) {
+            throw new Error("File not found: " + section.file);
+        }
+
+        const html = await response.text();
+
+        const parser = new DOMParser();
+
+        const doc = parser.parseFromString(
+            html,
+            "text/html"
+        );
+
+        let elements = [];
+
+        if (section.selectors) {
+
+            section.selectors.forEach(selector => {
+
+                const found = doc.querySelector(selector);
+
+                if (found) {
+                    elements.push(found);
+                }
+
+            });
+
+        } else {
+
+            elements = Array.from(doc.body.children).filter(el => {
+
+                const tag = el.tagName.toLowerCase();
+
+                return ![
+                    "header",
+                    "nav",
+                    "footer",
+                    "script",
+                    "style"
+                ].includes(tag);
+
+            });
+
+        }
+
+
+        if (elements.length === 0) {
+            throw new Error(
+                "No section content found in " + section.file
+            );
+        }
+
+
+        container.innerHTML = "";
+
+        elements.forEach(element => {
+
+            const clone = element.cloneNode(true);
+
+            fixPaths(clone, section.file);
+
+            container.appendChild(clone);
+
+        });
+
+
+        // Load contact footer
+        if (section.id === "contact") {
+
+            const footer = doc.querySelector("footer");
+
+            if (footer) {
+
+                const footerClone = footer.cloneNode(true);
+
+                fixPaths(footerClone, section.file);
+
+                container.appendChild(footerClone);
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML = `
+            <div class="load-error">
+                Unable to load ${section.id}.
+                Check file path: ${section.file}
+            </div>
+        `;
+
+    }
+
+}
+
+
+// ================= NAVBAR AND MOBILE MENU =================
+
+function initializeNavbar() {
+
+    const navbar = document.getElementById("navbar");
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navLinks = document.querySelector(".nav-links");
+
+
+    // Navbar scroll effect
+    if (navbar) {
+
+        function updateNavbar() {
+
+            navbar.classList.toggle(
+                "scrolled",
+                window.scrollY > 50
+            );
+
+        }
+
+        window.addEventListener("scroll", updateNavbar);
+
+        updateNavbar();
+
+    }
+
+
+    // Mobile menu
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("open");
+
+            menuToggle.classList.toggle("active");
+
+        });
+
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("open");
+
+                menuToggle.classList.remove("active");
+
+            });
+
+        });
+
+    }
+
+}
+
+
+// ================= ABOUT TABS AND IMAGE SWITCHING =================
+
+function initializeAboutTabs() {
+
+    const aboutWrapper = document.querySelector(
+        "#about .about-wrapper"
+    );
+
+    if (!aboutWrapper) {
+        console.error("About wrapper not found");
+        return;
+    }
+
+    const aboutButtons = aboutWrapper.querySelectorAll(
+        ".tab-btn"
+    );
+
+    const aboutContents = aboutWrapper.querySelectorAll(
+        ".tab-content"
+    );
+
+    const aboutTabImage = aboutWrapper.querySelector(
+        "#aboutTabImage"
+    );
+
+
+    aboutButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            // Remove active classes
+            aboutButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            aboutContents.forEach(content => {
+                content.classList.remove("active");
+            });
+
+
+            // Activate clicked button
+            button.classList.add("active");
+
+
+            // Show selected content
+            const selectedContent = aboutWrapper.querySelector(
+                "#" + button.dataset.tab
+            );
+
+            if (selectedContent) {
+                selectedContent.classList.add("active");
+            }
+
+
+            // Change left image
+            if (aboutTabImage && button.dataset.image) {
+
+                aboutTabImage.src = button.dataset.image;
+
+                // Update alt text
+                aboutTabImage.alt = button.textContent.trim();
+
+            }
+
+        });
+
+    });
+
+}
+
+// ================= PROCESS SCROLL ANIMATION =================
+
+function initializeProcessAnimation() {
+    const processSection = document.querySelector(".process-section");
+
+    if (!processSection) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                // Reset animation
+                processSection.classList.remove("process-visible");
+
+                // Restart animation
+                void processSection.offsetWidth;
+
+                processSection.classList.add("process-visible");
+
+            } else {
+
+                // Section se bahar jaane par animation reset
+                processSection.classList.remove("process-visible");
+
+            }
+
+        });
+    }, {
+        threshold: 0.3
+    });
+
+    observer.observe(processSection);
+}
+
+
+// ================= PROJECT POPUP =================
+
+function initializeProjectPopup() {
+
+    const modal = document.getElementById("projectModal");
+    if (!modal) {
+        console.error("Project popup HTML not found!");
+        return;
+    }
+
+    if (modal.dataset.initialized === "true") return;
+    modal.dataset.initialized = "true";
+
+    const mainImage = document.getElementById("modalMainImage");
+    const thumbnails = document.getElementById("modalThumbnails");
+
+    const projects = [
+        {
+            name: "Asmita Heights",
+            category: "RESIDENTIAL PROJECT",
+            tagline: "Modern Homes for a Better Lifestyle",
+            structure: "G + 7 Floors",
+            type: "Residential Project",
+            location: "Malad (W), Mumbai",
+            images: ["images/project-1.png", "images/project-1-2.png", "images/project-1-3.png", "images/project-1-4.png", "images/project-1-5.png"]
+        },
+        {
+            name: "Asmita Business Park",
+            category: "COMMERCIAL PROJECT",
+            tagline: "Designed for Modern Businesses",
+            structure: "Commercial Building",
+            type: "Commercial Project",
+            location: "Goregaon (E), Mumbai",
+            images: ["images/project-2.png", "images/project-2-2.png", "images/project-2-3.png", "images/project-2-4.png", "images/project-2-5.png"]
+        },
+        {
+            name: "Asmita Greens",
+            category: "RESIDENTIAL PROJECT",
+            tagline: "A Better Way to Experience Living",
+            structure: "Residential Development",
+            type: "Residential Project",
+            location: "Kandivali (E), Mumbai",
+            images: ["images/project-3.png", "images/project-3-2.png", "images/project-3-3.png", "images/project-3-4.png", "images/project-3-5.png"]
+        },
+        {
+            name: "Asmita Trade Centre",
+            category: "COMMERCIAL PROJECT",
+            tagline: "A Space for Business Growth",
+            structure: "Commercial Development",
+            type: "Commercial Project",
+            location: "Andheri (E), Mumbai",
+            images: ["images/project-4.png", "images/project-4-2.png", "images/project-4-3.png", "images/project-4-4.png", "images/project-4-5.png"]
+        },
+        {
+            name: "Asmita Residency",
+            category: "RESIDENTIAL PROJECT",
+            tagline: "Comfortable Spaces, Thoughtful Living",
+            structure: "Residential Development",
+            type: "Residential Project",
+            location: "Borivali (W), Mumbai",
+            images: ["images/project-5.png", "images/project-5-2.png", "images/project-5-3.png", "images/project-5-4.png", "images/project-5-5.png"]
+        },
+        {
+            name: "Asmita Industrial Hub",
+            category: "INDUSTRIAL PROJECT",
+            tagline: "Infrastructure Built for Progress",
+            structure: "Industrial Development",
+            type: "Industrial Project",
+            location: "Bhiwandi, Thane",
+            images: ["images/project-6.png", "images/project-6-2.png", "images/project-6-3.png", "images/project-6-4.png", "images/project-6-5.png"]
+        }
+    ];
+
+    let activeProject = null;
+    let activeImage = 0;
+
+    function showImage(index) {
+        if (!activeProject) return;
+
+        activeImage = (index + activeProject.images.length) % activeProject.images.length;
+        mainImage.src = activeProject.images[activeImage];
+
+        mainImage.onerror = function () {
+            this.onerror = null;
+            this.src = activeProject.images[0];
+        };
+
+        thumbnails.querySelectorAll(".modal-thumbnail").forEach((btn, i) => {
+            btn.classList.toggle("active", i === activeImage);
+        });
+    }
+
+    function openModal(index) {
+        activeProject = projects[index];
+        if (!activeProject) return;
+
+        document.getElementById("modalProjectName").textContent = activeProject.name;
+        document.getElementById("modalCategory").textContent = activeProject.category;
+        document.getElementById("modalTagline").textContent = activeProject.tagline;
+        document.getElementById("modalStructure").textContent = activeProject.structure;
+        document.getElementById("modalType").textContent = activeProject.type;
+        document.getElementById("modalLocation").textContent = activeProject.location;
+
+        thumbnails.innerHTML = "";
+
+        activeProject.images.forEach((src, i) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "modal-thumbnail";
+
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = activeProject.name + " image " + (i + 1);
+
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = activeProject.images[0];
+            };
+
+            button.appendChild(img);
+            button.addEventListener("click", () => showImage(i));
+            thumbnails.appendChild(button);
+        });
+
+        showImage(0);
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+    }
+
+    document.addEventListener("click", function (event) {
+        const card = event.target.closest(".project-card");
+        if (!card) return;
+
+        const index = Number(card.dataset.project);
+        if (Number.isInteger(index) && projects[index]) {
+            openModal(index);
+        }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.querySelector(".project-modal-overlay").addEventListener("click", closeModal);
+
+    document.getElementById("galleryPrev").addEventListener("click", () => showImage(activeImage - 1));
+    document.getElementById("galleryNext").addEventListener("click", () => showImage(activeImage + 1));
+
+    document.addEventListener("keydown", function (event) {
+        if (!modal.classList.contains("active")) return;
+        if (event.key === "Escape") closeModal();
+        if (event.key === "ArrowLeft") showImage(activeImage - 1);
+        if (event.key === "ArrowRight") showImage(activeImage + 1);
+    });
+
+    console.log("Project popup initialized successfully!");
+}
+
+// ================= INITIALIZE WEBSITE =================
+
+async function initializeWebsite() {
+
+    // Load all sections first
+    for (const section of sections) {
+
+        await loadSection(section);
+
+    }
+
+    // Initialize interactions after loading
+    initializeNavbar();
+
+    initializeAboutTabs();
+
+    // Initialize Process Scroll Animation
+    initializeProcessAnimation();
+    // Initialize Project Popup
+initializeProjectPopup();
+
+    console.log("Asmita Developers website loaded successfully!");
+
+}
+
+
+// ================= START WEBSITE =================
+
+initializeWebsite();
+
+    </script>
+
+</body>
+</html>
