@@ -51,6 +51,23 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
             color: #b00020;
             text-align: center;
         }
+
+        /* Hide Scrollbar - All Browsers */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Firefox */
+html {
+    scrollbar-width: none;
+}
+
+/* IE and old Edge */
+body {
+    -ms-overflow-style: none;
+}
     </style>
 
 </head>
@@ -354,61 +371,54 @@ async function loadSection(section) {
 
 // ================= NAVBAR AND MOBILE MENU =================
 
+
 function initializeNavbar() {
 
     const navbar = document.getElementById("navbar");
-
     const menuToggle = document.getElementById("menuToggle");
-
-    const navLinks = document.querySelector(".nav-links");
-
+    const navLinks = document.getElementById("navLinks");
+    const sidebarClose = document.getElementById("sidebarClose");
 
     // Navbar scroll effect
     if (navbar) {
-
         function updateNavbar() {
-
-            navbar.classList.toggle(
-                "scrolled",
-                window.scrollY > 50
-            );
-
+            navbar.classList.toggle("scrolled", window.scrollY > 50);
         }
 
         window.addEventListener("scroll", updateNavbar);
-
         updateNavbar();
-
     }
 
-
-    // Mobile menu
+    // Open mobile menu
     if (menuToggle && navLinks) {
-
         menuToggle.addEventListener("click", function () {
-
-            navLinks.classList.toggle("open");
-
-            menuToggle.classList.toggle("active");
-
+            navLinks.classList.add("open");
+            menuToggle.classList.add("active");
+            menuToggle.setAttribute("aria-expanded", "true");
         });
-
-
-        navLinks.querySelectorAll("a").forEach(link => {
-
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("open");
-
-                menuToggle.classList.remove("active");
-
-            });
-
-        });
-
     }
 
+    // Close button
+    if (sidebarClose && navLinks) {
+        sidebarClose.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    // Close menu after clicking navigation links
+    if (navLinks) {
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+                menuToggle.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
 }
+
 
 
 // ================= ABOUT TABS AND IMAGE SWITCHING =================
@@ -517,6 +527,128 @@ function initializeProcessAnimation() {
 }
 
 
+
+// ================= PROJECT CAROUSEL =================
+
+
+// ================= INFINITE PROJECTS CAROUSEL =================
+
+function initializeProjectsCarousel() {
+
+    const carousel = document.querySelector(".projects-carousel");
+
+    if (!carousel) return;
+
+    const track = carousel.querySelector(".projects-track");
+    const viewport = carousel.querySelector(".projects-viewport");
+    const nextBtn = carousel.querySelector(".project-next");
+    const prevBtn = carousel.querySelector(".project-prev");
+
+    if (!track || !viewport || !nextBtn || !prevBtn) return;
+
+    // Prevent duplicate initialization
+    if (track.dataset.autoInitialized === "true") return;
+    track.dataset.autoInitialized = "true";
+
+    const originalCards = Array.from(track.children);
+
+    if (originalCards.length < 2) return;
+
+    // Duplicate cards for seamless infinite scrolling
+    originalCards.forEach(card => {
+        track.appendChild(card.cloneNode(true));
+    });
+
+    let position = 0;
+    let loopWidth = 0;
+    let step = 0;
+    let lastTime = 0;
+    let isPaused = false;
+
+    const speed = 35; // Normal scrolling speed (pixels per second)
+
+    function calculateDimensions() {
+
+        const styles = getComputedStyle(track);
+        const gap = parseFloat(styles.columnGap) || 0;
+
+        const cardWidth = originalCards[0].getBoundingClientRect().width;
+
+        step = cardWidth + gap;
+
+        loopWidth = originalCards.reduce((total, card) => {
+            return total + card.getBoundingClientRect().width;
+        }, 0) + (gap * originalCards.length);
+
+        position = position % loopWidth;
+
+        track.style.transform = `translate3d(-${position}px, 0, 0)`;
+    }
+
+    function animate(timestamp) {
+
+        if (!lastTime) lastTime = timestamp;
+
+        const delta = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        if (!isPaused && loopWidth > 0) {
+
+            position += speed * delta;
+
+            if (position >= loopWidth) {
+                position -= loopWidth;
+            }
+
+            track.style.transform = `translate3d(-${position}px, 0, 0)`;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    // Pause on mouse hover
+    viewport.addEventListener("mouseenter", () => {
+        isPaused = true;
+    });
+
+    viewport.addEventListener("mouseleave", () => {
+        isPaused = false;
+    });
+
+    // Next arrow
+    nextBtn.addEventListener("click", () => {
+
+        position += step;
+
+        if (position >= loopWidth) {
+            position -= loopWidth;
+        }
+
+        track.style.transform = `translate3d(-${position}px, 0, 0)`;
+    });
+
+    // Previous arrow
+    prevBtn.addEventListener("click", () => {
+
+        position -= step;
+
+        if (position < 0) {
+            position += loopWidth;
+        }
+
+        track.style.transform = `translate3d(-${position}px, 0, 0)`;
+    });
+
+    // Recalculate on resize
+    window.addEventListener("resize", calculateDimensions);
+
+    calculateDimensions();
+
+    requestAnimationFrame(animate);
+}
+
+
+
 // ================= PROJECT POPUP =================
 
 function initializeProjectPopup() {
@@ -613,12 +745,13 @@ function initializeProjectPopup() {
         activeProject = projects[index];
         if (!activeProject) return;
 
-        document.getElementById("modalProjectName").textContent = activeProject.name;
-        document.getElementById("modalCategory").textContent = activeProject.category;
-        document.getElementById("modalTagline").textContent = activeProject.tagline;
-        document.getElementById("modalStructure").textContent = activeProject.structure;
-        document.getElementById("modalType").textContent = activeProject.type;
-        document.getElementById("modalLocation").textContent = activeProject.location;
+document.getElementById("modalProjectName").textContent = activeProject.name;
+
+document.getElementById("modalTagline").textContent = activeProject.tagline;
+
+
+
+document.getElementById("modalLocation").textContent = activeProject.location;
 
         thumbnails.innerHTML = "";
 
@@ -647,6 +780,9 @@ function initializeProjectPopup() {
         document.body.classList.add("modal-open");
     }
 
+  // ================= POPUP PROJECT NAVIGATION =================
+
+
     function closeModal() {
         modal.classList.remove("active");
         modal.setAttribute("aria-hidden", "true");
@@ -666,18 +802,211 @@ function initializeProjectPopup() {
     document.getElementById("modalClose").addEventListener("click", closeModal);
     modal.querySelector(".project-modal-overlay").addEventListener("click", closeModal);
 
-    document.getElementById("galleryPrev").addEventListener("click", () => showImage(activeImage - 1));
-    document.getElementById("galleryNext").addEventListener("click", () => showImage(activeImage + 1));
+// BLACK LEFT ARROW - PREVIOUS PROJECT
+document.getElementById("galleryPrev").addEventListener("click", () => {
+
+    const currentIndex = projects.indexOf(activeProject);
+
+    const previousIndex =
+        (currentIndex - 1 + projects.length) % projects.length;
+
+    openModal(previousIndex);
+
+});
+
+
+// BLACK RIGHT ARROW - NEXT PROJECT
+document.getElementById("galleryNext").addEventListener("click", () => {
+
+    const currentIndex = projects.indexOf(activeProject);
+
+    const nextIndex =
+        (currentIndex + 1) % projects.length;
+
+    openModal(nextIndex);
+
+});
 
     document.addEventListener("keydown", function (event) {
         if (!modal.classList.contains("active")) return;
-        if (event.key === "Escape") closeModal();
-        if (event.key === "ArrowLeft") showImage(activeImage - 1);
-        if (event.key === "ArrowRight") showImage(activeImage + 1);
+       if (event.key === "Escape") {
+    closeModal();
+}
+
+if (event.key === "ArrowLeft") {
+    event.preventDefault();
+
+    const currentIndex = projects.indexOf(activeProject);
+    const previousIndex =
+        (currentIndex - 1 + projects.length) % projects.length;
+
+    openModal(previousIndex);
+}
+
+if (event.key === "ArrowRight") {
+    event.preventDefault();
+
+    const currentIndex = projects.indexOf(activeProject);
+    const nextIndex = (currentIndex + 1) % projects.length;
+
+    openModal(nextIndex);
+}
     });
 
     console.log("Project popup initialized successfully!");
 }
+
+
+// ================= TEAM CAROUSEL =================
+
+function initializeTeamCarousel() {
+
+    const carousel = document.querySelector("#team .team-carousel");
+
+    if (!carousel) {
+        console.error("Team carousel not found!");
+        return;
+    }
+
+    if (carousel.dataset.initialized === "true") return;
+
+    const track = carousel.querySelector(".team-track");
+    const cards = Array.from(track.querySelectorAll(".team-card"));
+    const prevBtn = carousel.querySelector(".team-prev");
+    const nextBtn = carousel.querySelector(".team-next");
+   const pagination = document.querySelector("#team .team-pagination");
+
+    if (!track || !cards.length || !prevBtn || !nextBtn || !pagination) {
+        console.error("Team carousel elements missing!");
+        return;
+    }
+
+    carousel.dataset.initialized = "true";
+
+    let currentIndex = 0;
+
+    function getVisibleCards() {
+        if (window.innerWidth <= 600) return 1;
+        if (window.innerWidth <= 1100) return 2;
+        return 4;
+    }
+
+    function updateCarousel() {
+
+        const visibleCards = getVisibleCards();
+        const maxIndex = Math.max(0, cards.length - visibleCards);
+
+        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+
+const firstCard = cards[0];
+const currentCard = cards[currentIndex];
+
+const position =
+    currentCard.getBoundingClientRect().left -
+    firstCard.getBoundingClientRect().left;
+
+track.style.transform = `translateX(-${position}px)`;
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === maxIndex;
+
+        pagination.querySelectorAll(".team-dot").forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentIndex);
+        });
+    }
+
+    function createPagination() {
+
+        pagination.innerHTML = "";
+
+        const maxIndex = Math.max(0, cards.length - getVisibleCards());
+
+        for (let i = 0; i <= maxIndex; i++) {
+
+            const dot = document.createElement("span");
+            dot.className = "team-dot";
+
+            dot.addEventListener("click", () => {
+                currentIndex = i;
+                updateCarousel();
+            });
+
+            pagination.appendChild(dot);
+        }
+    }
+
+    nextBtn.addEventListener("click", () => {
+        const maxIndex = Math.max(0, cards.length - getVisibleCards());
+
+        if (currentIndex < maxIndex) {
+            currentIndex++;
+            updateCarousel();
+        }
+    });
+
+    prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCarousel();
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        createPagination();
+        updateCarousel();
+    });
+
+    createPagination();
+    updateCarousel();
+
+    console.log("Team carousel initialized successfully!");
+}
+
+
+// ================= CONTACT WHATSAPP =================
+
+function initializeContactWhatsApp() {
+
+    const button = document.getElementById("whatsappSubmit");
+    const form = document.getElementById("contactForm");
+
+    if (!button || !form) return;
+
+    button.addEventListener("click", function () {
+
+        if (!form.reportValidity()) return;
+
+        const name = document.getElementById("contactName").value.trim();
+        const phone = document.getElementById("contactPhone").value.trim();
+        const project = document.getElementById("projectType").value;
+        const email = document.getElementById("contactEmail").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        const whatsappMessage =
+`Hello Asmita Developers,
+
+I am interested in your construction services.
+
+Name: ${name}
+Phone: ${phone}
+Project Type: ${project}
+Email: ${email}
+
+Project Requirements:
+${message}
+
+Please contact me regarding my inquiry.
+
+Thank you.`;
+
+        const whatsappURL =
+            "https://wa.me/919833224641?text=" +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank");
+    });
+}
+
 
 // ================= INITIALIZE WEBSITE =================
 
@@ -690,15 +1019,26 @@ async function initializeWebsite() {
 
     }
 
-    // Initialize interactions after loading
-    initializeNavbar();
+initializeNavbar();
 
-    initializeAboutTabs();
+initializeAboutTabs();
 
-    // Initialize Process Scroll Animation
-    initializeProcessAnimation();
+// Initialize Process Scroll Animation
+initializeProcessAnimation();
+
+// Initialize Projects Carousel
+initializeProjectsCarousel();
+
     // Initialize Project Popup
 initializeProjectPopup();
+
+// Initialize Team Carousel
+initializeTeamCarousel();
+
+initializeContactWhatsApp();
+
+
+
 
     console.log("Asmita Developers website loaded successfully!");
 

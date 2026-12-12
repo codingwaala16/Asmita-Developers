@@ -1,6 +1,6 @@
 
 /* ========================================
-   TEAM SECTION - ASMlTA DEVELOPERS
+   TEAM SECTION - ASMITA DEVELOPERS
 ======================================== */
 
 .team-wrapper {
@@ -17,7 +17,6 @@
     margin: auto;
 }
 
-
 /* ========================================
    SECTION HEADING
 ======================================== */
@@ -33,8 +32,9 @@
 .team-label span {
     display: none;
 }
+
 .team-heading h2 {
-    font-size: clamp(34px, 4vw, 5px);
+    font-size: clamp(34px, 4vw, 48px);
     line-height: 1.15;
     font-weight: 800;
     color: #111827;
@@ -52,12 +52,11 @@
     line-height: 1.7;
     color: #687080;
     text-align: center;
-margin: 0 auto;
+    margin: 0 auto;
 }
 
-
 /* ========================================
-   CAROUSEL LAYOUT
+   CAROUSEL
 ======================================== */
 
 .team-carousel {
@@ -76,63 +75,69 @@ margin: 0 auto;
 .team-track {
     display: flex;
     gap: 25px;
+    align-items: stretch;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
 }
-
 
 /* ========================================
    TEAM CARD
 ======================================== */
 
 .team-card {
-    flex: 0 0 calc((100% - 75px) / 4);
+    flex: 0 0 calc((100% - -10px) / 4);
     min-width: 0;
     background: #ffffff;
     border-radius: 17px;
     overflow: hidden;
     border: 1px solid #eeeeee;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .team-card:hover {
-    transform: translateY(-9px);
+    transform: translateY(-7px);
     box-shadow: 0 18px 38px rgba(0, 0, 0, 0.13);
 }
 
-
 /* ========================================
    TEAM IMAGE
+   Full image visible - no cropping
 ======================================== */
 
 .team-image {
     width: 100%;
-    height: 275px;
+    height: 340px;
     position: relative;
     overflow: hidden;
-    background: #f1f1f1;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .team-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center top;
+    object-fit: contain;
+    object-position: center center;
     display: block;
-    transition: transform 0.6s ease;
+    background: #ffffff;
+    transition: transform 0.5s ease;
 }
 
 .team-card:hover .team-image img {
-    transform: scale(1.06);
+    transform: scale(1.02);
 }
-
 
 /* Experience Badge */
 
 .experience-badge {
     position: absolute;
-    top: 1px;
+    top: 10px;
     left: 10px;
     display: flex;
     flex-direction: column;
@@ -149,6 +154,7 @@ margin: 0 auto;
     font-size: 13px;
     font-weight: 700;
     box-shadow: 0 5px 15px rgba(255, 121, 0, 0.25);
+    z-index: 2;
 }
 
 .experience-badge i {
@@ -159,7 +165,6 @@ margin: 0 auto;
     line-height: 1.2;
 }
 
-
 /* ========================================
    TEAM INFORMATION
 ======================================== */
@@ -167,6 +172,7 @@ margin: 0 auto;
 .team-info {
     padding: 22px 24px 25px;
     background: #ffffff;
+    flex: 1;
 }
 
 .team-info h3 {
@@ -191,7 +197,6 @@ margin: 0 auto;
     border-radius: 5px;
 }
 
-
 /* Description */
 
 .team-description {
@@ -214,7 +219,6 @@ margin: 0 auto;
     line-height: 1.6;
     margin: 0;
 }
-
 
 /* ========================================
    CAROUSEL ARROWS
@@ -259,7 +263,6 @@ margin: 0 auto;
     cursor: not-allowed;
 }
 
-
 /* ========================================
    PAGINATION DOTS
 ======================================== */
@@ -288,7 +291,6 @@ margin: 0 auto;
     box-shadow: 0 0 0 4px rgba(255, 121, 0, 0.12);
 }
 
-
 /* ========================================
    TABLET RESPONSIVE
 ======================================== */
@@ -300,15 +302,13 @@ margin: 0 auto;
     }
 
     .team-image {
-        height: 300px;
+        height: 360px;
     }
 
     .team-heading {
         margin-bottom: 40px;
     }
-
 }
-
 
 /* ========================================
    MOBILE RESPONSIVE
@@ -356,11 +356,11 @@ margin: 0 auto;
     }
 
     .team-card {
-        flex: 0 0 100%;
+        flex: 0 0 110%;
     }
 
     .team-image {
-        height: 310px;
+        height: 360px;
     }
 
     .team-info {
@@ -392,9 +392,7 @@ margin: 0 auto;
     .team-pagination {
         margin-top: 28px;
     }
-
 }
-
 
 /* ========================================
    SMALL MOBILE
@@ -407,15 +405,13 @@ margin: 0 auto;
     }
 
     .team-image {
-        height: 260px;
+        height: 330px;
     }
 
     .team-info {
         padding: 17px;
     }
-
 }
-
 
 /* ========================================
    REDUCED MOTION
@@ -430,5 +426,85 @@ margin: 0 auto;
     .team-dot {
         transition: none;
     }
+}
 
+/* ========================================
+   FIX ALL TEAM CARD IMAGE ALIGNMENT
+======================================== */
+
+.team-track {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc((100% - 75px) / 4);
+    min-width: 0;
+    height: auto;
+    overflow: hidden;
+}
+
+.team-image {
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.team-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.team-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px 25px;
+    background: #ffffff;
+}
+
+.team-description {
+    flex: 1;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .team-track {
+        gap: 15px;
+    }
+
+    .team-card {
+        flex: 0 0 100%;
+    }
+
+    .team-image {
+        height: 360px;
+        min-height: 360px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .team-image {
+        height: 330px;
+        min-height: 330px;
+    }
+}
+
+/* FIX: Prevent hair cropping in remaining team cards */
+
+.team-card:nth-child(n+2) .team-image img {
+    object-fit: cover;
+    object-position: center 20%;
 }

@@ -345,10 +345,10 @@
         transition: height 2.5s ease;
     }
 
-    .process-section.process-visible .process-timeline::after {
-        width: 3px;
-        height: 48%;
-    }
+.process-section.process-visible .process-timeline::after {
+    width: 3px;
+    height: 60%;
+}
 
     /* MOBILE STEP LAYOUT */
 

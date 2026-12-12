@@ -30,6 +30,7 @@
 
         </div>
 
+
         <!-- RIGHT PROJECT CAROUSEL -->
         <div class="projects-carousel">
 
@@ -49,6 +50,7 @@
                          data-category="residential">
 
                         <div class="project-image">
+
                             <img src="../images/project-1.png"
                                  alt="Asmita Heights">
 
@@ -56,11 +58,18 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-house"></i>
-                                <span>Residential Project</span>
+                                <div>
+                                    <strong>Asmita Heights</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Malad (W), Mumbai
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <!-- PROJECT 2 -->
                     <div class="project-card"
@@ -68,6 +77,7 @@
                          data-category="commercial">
 
                         <div class="project-image">
+
                             <img src="../images/project-2.png"
                                  alt="Asmita Business Park">
 
@@ -75,11 +85,18 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-building"></i>
-                                <span>Commercial Project</span>
+                                <div>
+                                    <strong>Asmita Business Park</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Goregaon (E), Mumbai
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <!-- PROJECT 3 -->
                     <div class="project-card"
@@ -87,6 +104,7 @@
                          data-category="residential">
 
                         <div class="project-image">
+
                             <img src="../images/project-3.png"
                                  alt="Asmita Greens">
 
@@ -94,11 +112,18 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-city"></i>
-                                <span>Residential Project</span>
+                                <div>
+                                    <strong>Asmita Greens</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Kandivali (E), Mumbai
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <!-- PROJECT 4 -->
                     <div class="project-card"
@@ -106,6 +131,7 @@
                          data-category="commercial">
 
                         <div class="project-image">
+
                             <img src="../images/project-4.png"
                                  alt="Asmita Trade Centre">
 
@@ -113,11 +139,18 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-building"></i>
-                                <span>Commercial Project</span>
+                                <div>
+                                    <strong>Asmita Trade Centre</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Andheri (E), Mumbai
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <!-- PROJECT 5 -->
                     <div class="project-card"
@@ -125,6 +158,7 @@
                          data-category="residential">
 
                         <div class="project-image">
+
                             <img src="../images/project-5.png"
                                  alt="Asmita Residency">
 
@@ -132,11 +166,18 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-house"></i>
-                                <span>Residential Project</span>
+                                <div>
+                                    <strong>Asmita Residency</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Borivali (W), Mumbai
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <!-- PROJECT 6 -->
                     <div class="project-card"
@@ -144,6 +185,7 @@
                          data-category="industrial">
 
                         <div class="project-image">
+
                             <img src="../images/project-6.png"
                                  alt="Asmita Industrial Hub">
 
@@ -151,13 +193,20 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <i class="fa-solid fa-industry"></i>
-                                <span>Industrial Project</span>
+                                <div>
+                                    <strong>Asmita Industrial Hub</strong>
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Bhiwandi, Thane
+                                    </span>
+                                </div>
                             </div>
+
                         </div>
                     </div>
 
                 </div>
+
             </div>
 
             <button class="project-nav project-next"
@@ -172,6 +221,9 @@
 
 </section>
 
+<!-- ================= END PROJECTS SECTION ================= -->
+
+
 <!-- ================= PROJECT DETAILS POPUP ================= -->
 
 <div class="project-modal" id="projectModal" aria-hidden="true">
@@ -179,99 +231,189 @@
     <div class="project-modal-overlay"></div>
 
     <div class="project-modal-box" role="dialog" aria-modal="true">
+    <!-- PROJECT NAVIGATION ARROWS -->
 
+
+
+
+        <!-- CLOSE BUTTON -->
         <button class="modal-close" id="modalClose"
                 type="button" aria-label="Close popup">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
+
         <!-- LEFT IMAGE GALLERY -->
         <div class="modal-gallery">
 
+            <!-- MAIN IMAGE -->
             <div class="modal-main-image">
 
-                <img id="modalMainImage" src="" alt="Project Image">
+                <img id="modalMainImage"
+                     src=""
+                     alt="Project Image">
 
                 <button class="gallery-arrow gallery-prev"
-                        id="galleryPrev" type="button">
-                    <i class="fa-solid fa-arrow-left"></i>
+                        id="galleryPrev"
+                        type="button"
+                        aria-label="Previous image">
+                    <i class="fa-solid fa-angle-left"></i>
                 </button>
 
                 <button class="gallery-arrow gallery-next"
-                        id="galleryNext" type="button">
-                    <i class="fa-solid fa-arrow-right"></i>
+                        id="galleryNext"
+                        type="button"
+                        aria-label="Next image">
+                    <i class="fa-solid fa-angle-right"></i>
                 </button>
 
             </div>
 
-            <div class="modal-thumbnails" id="modalThumbnails"></div>
+
+            <!-- IMAGE THUMBNAILS -->
+            <div class="modal-thumbnails"
+                 id="modalThumbnails">
+            </div>
 
         </div>
 
-        <!-- RIGHT PROJECT CONTENT -->
+
+        <!-- RIGHT PROJECT DETAILS -->
         <div class="modal-project-content">
 
+            <!-- SMALL HEADING -->
             <div class="modal-project-label">
-                <span></span>
-                <span id="modalCategory">RESIDENTIAL PROJECT</span>
+                PROJECT DETAILS
             </div>
 
-            <h2 id="modalProjectName">Asmita Heights</h2>
 
+            <!-- PROJECT NAME -->
+            <h2 id="modalProjectName">
+                Asmita Heights
+            </h2>
+
+
+            <!-- PROJECT LOCATION -->
+            <div class="modal-project-location">
+                <i class="fa-solid fa-location-dot"></i>
+
+                <span id="modalLocation">
+                    Malad (W), Mumbai
+                </span>
+            </div>
+
+
+            <!-- PROJECT DESCRIPTION -->
             <p class="modal-tagline" id="modalTagline">
-                Modern Homes for a Better Lifestyle
+                Modern Homes for a Better Lifestyle.
             </p>
 
+
+            <!-- DIVIDER -->
             <div class="modal-orange-line"></div>
 
-            <!-- PROJECT DETAILS -->
-            <div class="modal-project-stats">
 
-                <div class="modal-stat">
-                    <i class="fa-solid fa-building"></i>
-                    <strong id="modalStructure">G + 7 Floors</strong>
-                </div>
-
-                <div class="modal-stat">
-                    <i class="fa-solid fa-house"></i>
-                    <strong id="modalType">Residential Project</strong>
-                </div>
-
-                <div class="modal-stat">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <strong id="modalLocation">Malad (W), Mumbai</strong>
-                </div>
-
-            </div>
-
-            <!-- HIGHLIGHTS -->
+            <!-- PROJECT FEATURES -->
             <div class="modal-highlights">
 
-                <div>
-                    <i class="fa-solid fa-check"></i>
-                    <span>Contemporary Architecture</span>
+
+                <!-- FEATURE 1 -->
+                <div class="modal-feature">
+
+                    <div class="modal-feature-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <div class="modal-feature-content">
+
+                        <h4 id="modalFeatureTitle1">
+                            Modern Architecture
+                        </h4>
+
+                        <p id="modalFeatureDesc1">
+                            Contemporary building design and planning.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <i class="fa-solid fa-check"></i>
-                    <span>Well-Planned Layouts</span>
+
+                <!-- FEATURE 2 -->
+                <div class="modal-feature">
+
+                    <div class="modal-feature-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div class="modal-feature-content">
+
+                        <h4 id="modalFeatureTitle2">
+                            Smart Layouts
+                        </h4>
+
+                        <p id="modalFeatureDesc2">
+                            Well-planned and functional spaces.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <i class="fa-solid fa-check"></i>
-                    <span>High-Quality Construction</span>
+
+                <!-- FEATURE 3 -->
+                <div class="modal-feature">
+
+                    <div class="modal-feature-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="modal-feature-content">
+
+                        <h4 id="modalFeatureTitle3">
+                            Quality Construction
+                        </h4>
+
+                        <p id="modalFeatureDesc3">
+                            Focus on quality and reliable execution.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <i class="fa-solid fa-check"></i>
-                    <span>Excellent Location Connectivity</span>
+
+                <!-- FEATURE 4 -->
+                <div class="modal-feature">
+
+                    <div class="modal-feature-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div class="modal-feature-content">
+
+                        <h4 id="modalFeatureTitle4">
+                            Prime Location
+                        </h4>
+
+                        <p id="modalFeatureDesc4">
+                            Convenient access to nearby facilities.
+                        </p>
+
+                    </div>
+
                 </div>
 
             </div>
 
+
+            <!-- EXPLORE PROJECT BUTTON -->
             <a href="#contact" class="explore-project-btn">
+
                 Explore Project
+
                 <i class="fa-solid fa-arrow-right"></i>
+
             </a>
 
         </div>
@@ -280,8 +422,4 @@
 
 </div>
 
-<!-- ================= PROJECT POPUP JAVASCRIPT ================= -->
-
-
-
-<!-- ================= END PROJECTS SECTION ================= -->
+<!-- ================= END PROJECT DETAILS POPUP ================= -->

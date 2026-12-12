@@ -18,7 +18,7 @@
             rgba(5, 20, 30, 0.08) 15%,
             rgba(5, 20, 30, 0.88) 25%,
             #022027 38%,
-            #003B49 100%
+            #003846 100%
         ),
         url("../images/contact.png");
 
@@ -313,11 +313,6 @@
     font-size: 23px;
 }
 
-.whatsapp-submit:hover {
-    background: #ffffff;
-    border-color: #ffffff;
-    transform: translateY(-2px);
-}
 
 
 /* =========================================
@@ -387,7 +382,7 @@
 }
 
 .map-link-left i {
-    color: #E7A900;
+    color: #FFC928;
     font-size: 27px;
 }
 
@@ -467,8 +462,8 @@
         padding: 45px 4%;
         background-image:
             linear-gradient(
-                rgba(5,20,30,0.90),
-                rgba(5,20,30,0.95)
+            #000000 38%,
+            #000506 100%
             ),
             url("../images/contact-construction.png");
 
@@ -632,4 +627,120 @@
 
 .contact-form textarea {
     min-height: 100px;
+}
+
+.contact-map {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.contact-map-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================
+   MOBILE CONTACT SECTION ORDER & FIX
+========================================= */
+
+@media (max-width: 500px) {
+
+    .contact-section {
+        width: 100%;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 35px 5% !important;
+        overflow: visible !important;
+    }
+
+    .contact-container {
+        width: 100%;
+        height: auto !important;
+        min-height: auto !important;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+
+        padding: 0 !important;
+    }
+
+    /* 1. CONTACT INFORMATION */
+    .contact-info {
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* 2. INQUIRY FORM */
+    .contact-form-area {
+        order: 2;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0 !important;
+        gap: 13px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .contact-form input,
+    .contact-form select {
+        width: 100%;
+        height: 49px !important;
+    }
+
+    .contact-form textarea {
+        width: 100%;
+        min-height: 120px;
+    }
+
+    .whatsapp-submit {
+        width: 100%;
+        min-height: 53px;
+    }
+
+    /* 3. GOOGLE MAP */
+    .contact-map-area {
+        order: 3;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        padding: 6px;
+    }
+
+    .contact-map {
+        width: 100%;
+        height: 220px !important;
+    }
+
+    .contact-map iframe {
+        width: 100%;
+        height: 100%;
+    }
+
+    .map-link {
+        width: 100%;
+    }
 }
