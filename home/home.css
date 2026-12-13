@@ -172,9 +172,9 @@ a {
 /* BLACK NAVBAR AFTER ABOUT STARTS */
 
 .navbar.scrolled {
-    background: #101010;
+    background:  #023540;
 
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.20);
+    box-shadow: 0 5px 25px  #023540;
 }
 
 .navbar.scrolled .nav-links a:not(.quote-btn) {
@@ -1694,4 +1694,48 @@ a {
 
 }
 
+
+
+/* =====================================
+   FINAL NAVBAR SCROLL COLOR
+===================================== */
+
+.navbar {
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* Before Scroll */
+.navbar:not(.scrolled) {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* After Scroll */
+.navbar.scrolled {
+    background: #023540 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Navigation Links */
+.navbar.scrolled .nav-links a {
+    color: #ffffff !important;
+}
+
+/* Hover Color */
+.navbar.scrolled .nav-links a:hover {
+    color: #ff922e !important;
+}
+
+/* GOLDEN BOTTOM BORDER ON SCROLL */
+/* PREMIUM NAVBAR BOTTOM SHADOW */
+
+.navbar.scrolled {
+    border-bottom: none !important;
+    box-shadow: 
+        0 8px 20px rgba(147, 34, 0, 0.225),
+        0 2px 6px rgba(0, 0, 0, 0.10) !important;
+}
 
