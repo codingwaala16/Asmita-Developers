@@ -1304,3 +1304,216 @@
     }
 
 }
+
+
+
+/* =========================================
+   DESKTOP SITE ON MOBILE - PROJECT POPUP
+   IMAGE → GALLERY → PROJECT DETAILS
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    .project-modal {
+        padding: 20px !important;
+        align-items: flex-start !important;
+        overflow-y: auto !important;
+    }
+
+    .project-modal-box {
+        width: 100% !important;
+        max-width:950px !important;
+        height: auto !important;
+        max-height: none !important;
+
+        margin: 20px auto !important;
+        padding: 20px !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+
+        overflow: visible !important;
+        border-radius: 18px !important;
+    }
+
+    /* 1. MAIN IMAGE */
+
+    .modal-gallery {
+        width: 100% !important;
+        height: auto !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .modal-main-image {
+        width: 100% !important;
+        height: 320px !important;
+        min-height: 320px !important;
+        flex: none !important;
+        border-radius: 12px !important;
+    }
+
+    /* 2. IMAGE GALLERY */
+
+    .modal-thumbnails {
+        width: 100% !important;
+        height: 85px !important;
+        flex: none !important;
+
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .modal-thumbnail {
+        width: 100% !important;
+        height: 85px !important;
+        border-radius: 9px !important;
+    }
+
+    /* 3. PROJECT DETAILS */
+
+    .modal-project-content {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+
+        padding: 5px 0 0 !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .modal-project-label {
+        font-size: 12px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .modal-project-content h2 {
+        font-size: 34px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .modal-project-location {
+        font-size: 15px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .modal-tagline {
+        font-size: 14px !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* FEATURE BOXES */
+
+    .modal-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        margin-bottom: 18px !important;
+    }
+
+    .modal-feature {
+        min-height: 90px !important;
+        padding: 12px !important;
+    }
+
+    .modal-feature-content h4 {
+        font-size: 13px !important;
+    }
+
+    .modal-feature-content p {
+        font-size: 10px !important;
+    }
+
+    /* EXPLORE BUTTON */
+
+    .explore-project-btn {
+        width: 100% !important;
+        min-height: 55px !important;
+        margin-top: 5px !important;
+        font-size: 16px !important;
+    }
+
+    /* CLOSE BUTTON */
+
+    .modal-close {
+        top: 12px !important;
+        right: 12px !important;
+        z-index: 30 !important;
+    }
+}
+
+/* CENTER PROJECT POPUP */
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    .project-modal {
+        position: fixed !important;
+        inset: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        padding: 20px !important;
+        overflow-y: auto !important;
+    }
+
+    .project-modal-box {
+        margin: auto !important;
+        transform: none !important;
+    }
+
+    .project-modal.active .project-modal-box {
+        transform: translateY(0) scale(1) !important;
+    }
+}
+
+
+/* =========================================
+   POPUP CLOSE BUTTON - VISIBLE & PREMIUM
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    .project-modal-box {
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    .modal-close {
+        position: absolute !important;
+
+        top: -18px !important;
+        right: -18px !important;
+
+        width: 46px !important;
+        height: 46px !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        background: #ffffff !important;
+        color: #17232E !important;
+
+        border: 2px solid #FF7900 !important;
+        border-radius: 50% !important;
+
+        font-size: 32px !important;
+        font-weight: 500 !important;
+
+        z-index: 999 !important;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.18) !important;
+
+        cursor: pointer;
+    }
+
+    .modal-close:hover {
+        background: #FF7900 !important;
+        color: #ffffff !important;
+    }
+}

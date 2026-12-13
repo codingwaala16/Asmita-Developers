@@ -1739,3 +1739,374 @@ a {
         0 2px 6px rgba(0, 0, 0, 0.10) !important;
 }
 
+
+/* =========================================
+   FINAL RESPONSIVE FIX
+   VIVO | IPHONE | REDMI | ANDROID
+   DESKTOP DESIGN UNCHANGED
+========================================= */
+
+
+/* TABLET AND MOBILE */
+
+@media screen and (max-width: 768px) {
+
+    /* NAVBAR */
+
+    .navbar {
+        height: 70px !important;
+        width: 100%;
+    }
+
+    .nav-container {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 15px !important;
+    }
+
+    .nav-container .logo {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .logo img {
+        width: 155px !important;
+        height: 60px !important;
+        object-fit: contain;
+    }
+
+    .quote-btn {
+        display: none !important;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        flex-shrink: 0;
+        padding: 5px;
+    }
+
+
+    /* MOBILE SIDEBAR */
+
+    .nav-links {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+
+        width: min(78vw, 290px) !important;
+        max-width: 290px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        background: #101010 !important;
+
+        transform: translateX(105%) !important;
+        visibility: hidden !important;
+
+        overflow-y: auto !important;
+        z-index: 10000 !important;
+    }
+
+    .nav-links.open {
+        transform: translateX(0) !important;
+        visibility: visible !important;
+    }
+
+
+    /* HERO HEIGHT CONTROL */
+
+    .hero {
+        width: 100%;
+        height: clamp(620px, 78svh, 760px) !important;
+        min-height: 620px !important;
+        max-height: 760px;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: hidden;
+    }
+
+
+    /* BACKGROUND IMAGE */
+
+    .hero-image {
+        position: absolute;
+        inset: 0;
+
+        background-size: cover !important;
+        background-position: 60% center !important;
+    }
+
+    .hero-image::before {
+        background-size: cover !important;
+        background-position: 60% center !important;
+    }
+
+
+    /* DARK OVERLAY */
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(3, 35, 45, 0.93) 0%,
+            rgba(3, 35, 45, 0.78) 55%,
+            rgba(3, 35, 45, 0.35) 100%
+        ) !important;
+    }
+
+
+    /* HERO CONTENT */
+
+    .hero-container {
+        width: 100%;
+        height: 100%;
+
+        padding: 70px 25px 35px !important;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 540px;
+
+        margin: 0;
+        transform: none !important;
+    }
+
+
+    /* HEADING */
+
+    .hero h1 {
+        font-size: clamp(36px, 8vw, 46px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -1.2px !important;
+    }
+
+
+    /* DESCRIPTION */
+
+    .hero-description {
+        max-width: 440px;
+
+        font-size: clamp(13px, 3.5vw, 15px) !important;
+        line-height: 1.65 !important;
+
+        margin-top: 18px !important;
+        margin-bottom: 24px !important;
+    }
+
+
+    /* BUTTONS */
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+
+        align-items: center;
+        gap: 12px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        min-height: 46px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 12px 17px !important;
+        font-size: 12px !important;
+    }
+
+
+    /* EXPERIENCE */
+
+    .hero-experience {
+        margin-top: 25px !important;
+    }
+
+
+    /* BOTTOM BAR */
+
+    .hero-bottom-inner {
+        padding: 0 12px !important;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+
+    /* STATS */
+
+    .hero-stats {
+        width: 95% !important;
+        max-width: 100%;
+        margin: -15px auto -15px !important;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        padding: 12px 5px !important;
+    }
+
+    .stat-item {
+        gap: 5px !important;
+        padding: 8px 2px !important;
+    }
+
+}
+
+
+/* =========================================
+   STANDARD MOBILE - IPHONE / VIVO / REDMI
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .hero {
+        height: 660px !important;
+        min-height: 660px !important;
+        max-height: 660px !important;
+    }
+
+    .hero-container {
+        padding-left: 23px !important;
+        padding-right: 23px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(35px, 9vw, 42px) !important;
+    }
+
+    .hero-description {
+        font-size: 13px !important;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 13px 15px !important;
+        font-size: 11px !important;
+    }
+
+    .hero-stats {
+        width: 96% !important;
+    }
+
+    .stat-icon {
+        font-size: 18px !important;
+    }
+
+    .stat-content h2 {
+        font-size: 16px !important;
+    }
+
+    .stat-content p {
+        font-size: 8px !important;
+    }
+
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+    .logo img {
+        width: 140px !important;
+    }
+
+    .hero {
+        height: 640px !important;
+        min-height: 640px !important;
+    }
+
+    .hero h1 {
+        font-size: 34px !important;
+    }
+
+    .hero-container {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+
+    .hero-buttons {
+        gap: 9px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 12px 11px !important;
+        font-size: 10px !important;
+    }
+
+}
+
+
+/* =========================================
+   DESKTOP SITE ON MOBILE PHONES
+   HERO SECTION SIZE REDUCTION
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    /* HERO HEIGHT */
+    .hero {
+height: 78vh !important;
+min-height: 520px !important;
+max-height: 1100px !important;
+    }
+
+    /* HERO CONTENT */
+    .hero-container {
+        padding: 0 40px !important;
+    }
+
+    .hero-content {
+        max-width: 520px !important;
+    }
+
+    /* HEADING */
+    .hero h1 {
+        font-size: 48px !important;
+        line-height: 1.08 !important;
+        letter-spacing: -1px !important;
+    }
+
+    /* DESCRIPTION */
+    .hero-description {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        margin-top: 16px !important;
+        margin-bottom: 22px !important;
+    }
+
+    /* BUTTONS */
+    .primary-btn,
+    .secondary-btn {
+        padding: 13px 20px !important;
+        font-size: 12px !important;
+    }
+
+    /* EXPERIENCE */
+    .hero-experience {
+        margin-top: 25px !important;
+    }
+
+    /* BOTTOM BAR */
+    .hero-bottom {
+        padding: 12px 0 !important;
+    }
+
+}
+

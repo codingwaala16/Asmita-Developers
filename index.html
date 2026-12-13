@@ -795,6 +795,38 @@ document.getElementById("modalLocation").textContent = activeProject.location;
         document.body.classList.remove("modal-open");
     }
 
+    // ================= EXPLORE PROJECT BUTTON =================
+
+const exploreProjectBtn = modal.querySelector(".explore-project-btn");
+
+if (exploreProjectBtn) {
+
+    exploreProjectBtn.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        // Close project popup
+        closeModal();
+
+        // Smoothly scroll to Projects section
+        setTimeout(() => {
+
+            const projectsSection = document.getElementById("projects");
+
+            if (projectsSection) {
+                projectsSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        }, 200);
+
+    });
+
+}
+
+
     document.addEventListener("click", function (event) {
         const card = event.target.closest(".project-card");
         if (!card) return;
