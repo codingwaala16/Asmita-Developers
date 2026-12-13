@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,8 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <!-- ALL SECTION CSS -->
     <link rel="stylesheet" href="home/home.css">
@@ -27,12 +27,18 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     <style>
         html {
             scroll-behavior: smooth;
+            scrollbar-width: none;
         }
 
         body {
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            -ms-overflow-style: none;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
         }
 
         .page-section {
@@ -51,23 +57,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
             color: #b00020;
             text-align: center;
         }
-
-        /* Hide Scrollbar - All Browsers */
-
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar {
-    display: none;
-}
-
-/* Firefox */
-html {
-    scrollbar-width: none;
-}
-
-/* IE and old Edge */
-body {
-    -ms-overflow-style: none;
-}
     </style>
 
 </head>
@@ -89,7 +78,7 @@ body {
         <p class="loading-message">Loading Projects...</p>
     </div>
 
-          <!-- PROCESS SECTION -->
+    <!-- PROCESS SECTION -->
     <div id="process" class="page-section">
         <p class="loading-message">Loading Process...</p>
     </div>
@@ -105,987 +94,354 @@ body {
     </div>
 
 
-    <!-- AUTOMATIC HTML LOADER -->
+    <!-- MAIN WEBSITE LOADER -->
     <script>
 
-// ================= AUTOMATIC HTML LOADER =================
+        // ================= SECTION CONFIGURATION =================
 
-const sections = [
-  {
-    id: "home",
-    file: "home/home.html",
-    selectors: [".navbar", ".hero", ".hero-stats"]
-},
+        const sections = [
+            {
+                id: "home",
+                file: "home/home.html",
+                js: "home/home.js",
+                selectors: [".navbar", ".hero", ".hero-stats"],
+                initialize: "initializeNavbar"
+            },
+            {
+                id: "about",
+                file: "about/about.html",
+                js: "about/about.js",
+                selectors: [".about-wrapper"],
+                initialize: "initializeAboutTabs"
+            },
+            {
+                id: "projects",
+                file: "projects/projects.html",
+                js: "projects/projects.js",
+                selectors: null,
+                initialize: [
+                    "initializeProjectsCarousel",
+                    "initializeProjectPopup"
+                ]
+            },
+            {
+                id: "process",
+                file: "process/process.html",
+                js: "process/process.js",
+                selectors: null,
+                initialize: "initializeProcessAnimation"
+            },
+            {
+                id: "team",
+                file: "team/team.html",
+                js: "team/team.js",
+                selectors: null,
+                initialize: "initializeTeamCarousel"
+            },
+            {
+                id: "contact",
+                file: "contact/contact.html",
+                js: "contact/contact.js",
+                selectors: null,
+                initialize: "initializeContactWhatsApp"
+            }
+        ];
 
-    {
-        id: "about",
-        file: "about/about.html",
-        selectors: [".about-wrapper"]
-    },
-    {
-        id: "projects",
-        file: "projects/projects.html",
-        selectors: null
-    },
 
-        {
-        id: "process",
-        file: "process/process.html",
-        selectors: null
-    },
+        // ================= LOAD SECTION JAVASCRIPT ONCE =================
 
-    {
-        id: "team",
-        file: "team/team.html",
-        selectors: null
-    },
-    {
-        id: "contact",
-        file: "contact/contact.html",
-        selectors: null
-    }
-];
+        const loadedScripts = new Set();
 
+        async function loadSectionScript(scriptPath) {
 
-// ================= FIX IMAGE AND LINK PATHS =================
-
-function fixPaths(element, folder) {
-
-    const baseURL = new URL(folder, document.baseURI);
-
-    // Fix src and poster paths
-    element.querySelectorAll("[src], [poster]").forEach(el => {
-
-        ["src", "poster"].forEach(attr => {
-
-            const value = el.getAttribute(attr);
-
-            if (
-                value &&
-                !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
-            ) {
-                el.setAttribute(
-                    attr,
-                    new URL(value, baseURL).href
-                );
+            if (loadedScripts.has(scriptPath)) {
+                return;
             }
 
-        });
+            await new Promise((resolve, reject) => {
 
-    });
+                const script = document.createElement("script");
 
+                script.src = scriptPath;
 
-    // Fix data-image paths
-    element.querySelectorAll("[data-image]").forEach(el => {
+                script.onload = resolve;
 
-        const value = el.getAttribute("data-image");
+                script.onerror = () => {
+                    reject(new Error("Unable to load JavaScript: " + scriptPath));
+                };
 
-        if (
-            value &&
-            !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
-        ) {
-            el.setAttribute(
-                "data-image",
-                new URL(value, baseURL).href
-            );
+                document.body.appendChild(script);
+
+            });
+
+            loadedScripts.add(scriptPath);
+
         }
 
-    });
+
+        // ================= FIX IMAGE AND LINK PATHS =================
+
+        function fixPaths(element, folder) {
+
+            const baseURL = new URL(folder, document.baseURI);
+
+            // Fix src and poster paths
+            element.querySelectorAll("[src], [poster]").forEach(el => {
+
+                ["src", "poster"].forEach(attr => {
+
+                    const value = el.getAttribute(attr);
+
+                    if (
+                        value &&
+                        !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
+                    ) {
+                        el.setAttribute(
+                            attr,
+                            new URL(value, baseURL).href
+                        );
+                    }
+
+                });
+
+            });
 
 
-    // Fix srcset paths
-    element.querySelectorAll("[srcset]").forEach(el => {
+            // Fix data-image paths
+            element.querySelectorAll("[data-image]").forEach(el => {
 
-        const srcset = el.getAttribute("srcset");
-
-        el.setAttribute(
-            "srcset",
-            srcset.split(",").map(item => {
-
-                const parts = item.trim().split(/\s+/);
+                const value = el.getAttribute("data-image");
 
                 if (
-                    parts[0] &&
-                    !/^(https?:|data:|\/\/)/i.test(parts[0])
+                    value &&
+                    !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
                 ) {
-                    parts[0] = new URL(
-                        parts[0],
-                        baseURL
-                    ).href;
-                }
-
-                return parts.join(" ");
-
-            }).join(", ")
-        );
-
-    });
-
-
-    // Fix internal navigation links
-    element.querySelectorAll("a[href]").forEach(link => {
-
-        let href = link.getAttribute("href");
-
-        const routes = {
-            "home.html": "#home",
-            "about.html": "#about",
-            "projects.html": "#projects",
-            "process.html": "#process",
-            "team.html": "#team",
-            "contact.html": "#contact"
-        };
-
-        if (!href) return;
-
-        const cleanHref = href.split("#")[0].split("/").pop();
-
-        if (routes[cleanHref]) {
-            link.setAttribute("href", routes[cleanHref]);
-        }
-
-        if (href === "#projects.html") {
-            link.setAttribute("href", "#projects");
-        }
-
-    });
-
-}
-
-
-// ================= LOAD EACH HTML SECTION =================
-
-async function loadSection(section) {
-
-    const container = document.getElementById(section.id);
-
-    if (!container) {
-        console.error("Container not found:", section.id);
-        return;
-    }
-
-    try {
-
-        const response = await fetch(section.file);
-
-        if (!response.ok) {
-            throw new Error("File not found: " + section.file);
-        }
-
-        const html = await response.text();
-
-        const parser = new DOMParser();
-
-        const doc = parser.parseFromString(
-            html,
-            "text/html"
-        );
-
-        let elements = [];
-
-        if (section.selectors) {
-
-            section.selectors.forEach(selector => {
-
-                const found = doc.querySelector(selector);
-
-                if (found) {
-                    elements.push(found);
+                    el.setAttribute(
+                        "data-image",
+                        new URL(value, baseURL).href
+                    );
                 }
 
             });
 
-        } else {
 
-            elements = Array.from(doc.body.children).filter(el => {
+            // Fix srcset paths
+            element.querySelectorAll("[srcset]").forEach(el => {
 
-                const tag = el.tagName.toLowerCase();
+                const srcset = el.getAttribute("srcset");
 
-                return ![
-                    "header",
-                    "nav",
-                    "footer",
-                    "script",
-                    "style"
-                ].includes(tag);
+                el.setAttribute(
+                    "srcset",
+                    srcset.split(",").map(item => {
+
+                        const parts = item.trim().split(/\s+/);
+
+                        if (
+                            parts[0] &&
+                            !/^(https?:|data:|\/\/)/i.test(parts[0])
+                        ) {
+                            parts[0] = new URL(
+                                parts[0],
+                                baseURL
+                            ).href;
+                        }
+
+                        return parts.join(" ");
+
+                    }).join(", ")
+                );
+
+            });
+
+
+            // Fix internal navigation links
+            element.querySelectorAll("a[href]").forEach(link => {
+
+                let href = link.getAttribute("href");
+
+                const routes = {
+                    "home.html": "#home",
+                    "about.html": "#about",
+                    "projects.html": "#projects",
+                    "process.html": "#process",
+                    "team.html": "#team",
+                    "contact.html": "#contact"
+                };
+
+                if (!href) return;
+
+                const cleanHref = href.split("#")[0].split("/").pop();
+
+                if (routes[cleanHref]) {
+                    link.setAttribute("href", routes[cleanHref]);
+                }
+
+                if (href === "#projects.html") {
+                    link.setAttribute("href", "#projects");
+                }
 
             });
 
         }
 
 
-        if (elements.length === 0) {
-            throw new Error(
-                "No section content found in " + section.file
-            );
-        }
+        // ================= LOAD EACH HTML SECTION =================
 
+        async function loadSection(section) {
 
-        container.innerHTML = "";
+            const container = document.getElementById(section.id);
 
-        elements.forEach(element => {
-
-            const clone = element.cloneNode(true);
-
-            fixPaths(clone, section.file);
-
-            container.appendChild(clone);
-
-        });
-
-
-        // Load contact footer
-        if (section.id === "contact") {
-
-            const footer = doc.querySelector("footer");
-
-            if (footer) {
-
-                const footerClone = footer.cloneNode(true);
-
-                fixPaths(footerClone, section.file);
-
-                container.appendChild(footerClone);
-
+            if (!container) {
+                console.error("Container not found:", section.id);
+                return;
             }
 
-        }
+            try {
 
-    } catch (error) {
+                const response = await fetch(section.file);
 
-        console.error(error);
+                if (!response.ok) {
+                    throw new Error("File not found: " + section.file);
+                }
 
-        container.innerHTML = `
-            <div class="load-error">
-                Unable to load ${section.id}.
-                Check file path: ${section.file}
-            </div>
-        `;
+                const html = await response.text();
 
-    }
+                const parser = new DOMParser();
 
-}
+                const doc = parser.parseFromString(
+                    html,
+                    "text/html"
+                );
 
+                let elements = [];
 
-// ================= NAVBAR AND MOBILE MENU =================
+                if (section.selectors) {
 
+                    section.selectors.forEach(selector => {
 
-function initializeNavbar() {
+                        const found = doc.querySelector(selector);
 
-    const navbar = document.getElementById("navbar");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    const sidebarClose = document.getElementById("sidebarClose");
+                        if (found) {
+                            elements.push(found);
+                        }
 
-    // Navbar scroll effect
-    if (navbar) {
-        function updateNavbar() {
-            navbar.classList.toggle("scrolled", window.scrollY > 50);
-        }
+                    });
 
-        window.addEventListener("scroll", updateNavbar);
-        updateNavbar();
-    }
+                } else {
 
-    // Open mobile menu
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.add("open");
-            menuToggle.classList.add("active");
-            menuToggle.setAttribute("aria-expanded", "true");
-        });
-    }
+                    elements = Array.from(doc.body.children).filter(el => {
 
-    // Close button
-    if (sidebarClose && navLinks) {
-        sidebarClose.addEventListener("click", function () {
-            navLinks.classList.remove("open");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    }
+                        const tag = el.tagName.toLowerCase();
 
-    // Close menu after clicking navigation links
-    if (navLinks) {
-        navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("open");
-                menuToggle.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-        });
-    }
-}
+                        return ![
+                            "header",
+                            "nav",
+                            "footer",
+                            "script",
+                            "style"
+                        ].includes(tag);
 
+                    });
 
+                }
 
-// ================= ABOUT TABS AND IMAGE SWITCHING =================
 
-function initializeAboutTabs() {
+                if (elements.length === 0) {
+                    throw new Error(
+                        "No section content found in " + section.file
+                    );
+                }
 
-    const aboutWrapper = document.querySelector(
-        "#about .about-wrapper"
-    );
 
-    if (!aboutWrapper) {
-        console.error("About wrapper not found");
-        return;
-    }
+                container.innerHTML = "";
 
-    const aboutButtons = aboutWrapper.querySelectorAll(
-        ".tab-btn"
-    );
+                elements.forEach(element => {
 
-    const aboutContents = aboutWrapper.querySelectorAll(
-        ".tab-content"
-    );
+                    const clone = element.cloneNode(true);
 
-    const aboutTabImage = aboutWrapper.querySelector(
-        "#aboutTabImage"
-    );
+                    fixPaths(clone, section.file);
 
+                    container.appendChild(clone);
 
-    aboutButtons.forEach(button => {
-
-        button.addEventListener("click", function () {
-
-            // Remove active classes
-            aboutButtons.forEach(btn => {
-                btn.classList.remove("active");
-            });
-
-            aboutContents.forEach(content => {
-                content.classList.remove("active");
-            });
-
-
-            // Activate clicked button
-            button.classList.add("active");
-
-
-            // Show selected content
-            const selectedContent = aboutWrapper.querySelector(
-                "#" + button.dataset.tab
-            );
-
-            if (selectedContent) {
-                selectedContent.classList.add("active");
-            }
-
-
-            // Change left image
-            if (aboutTabImage && button.dataset.image) {
-
-                aboutTabImage.src = button.dataset.image;
-
-                // Update alt text
-                aboutTabImage.alt = button.textContent.trim();
-
-            }
-
-        });
-
-    });
-
-}
-
-// ================= PROCESS SCROLL ANIMATION =================
-
-function initializeProcessAnimation() {
-    const processSection = document.querySelector(".process-section");
-
-    if (!processSection) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                // Reset animation
-                processSection.classList.remove("process-visible");
-
-                // Restart animation
-                void processSection.offsetWidth;
-
-                processSection.classList.add("process-visible");
-
-            } else {
-
-                // Section se bahar jaane par animation reset
-                processSection.classList.remove("process-visible");
-
-            }
-
-        });
-    }, {
-        threshold: 0.3
-    });
-
-    observer.observe(processSection);
-}
-
-
-
-// ================= PROJECT CAROUSEL =================
-
-
-// ================= INFINITE PROJECTS CAROUSEL =================
-
-function initializeProjectsCarousel() {
-
-    const carousel = document.querySelector(".projects-carousel");
-
-    if (!carousel) return;
-
-    const track = carousel.querySelector(".projects-track");
-    const viewport = carousel.querySelector(".projects-viewport");
-    const nextBtn = carousel.querySelector(".project-next");
-    const prevBtn = carousel.querySelector(".project-prev");
-
-    if (!track || !viewport || !nextBtn || !prevBtn) return;
-
-    // Prevent duplicate initialization
-    if (track.dataset.autoInitialized === "true") return;
-    track.dataset.autoInitialized = "true";
-
-    const originalCards = Array.from(track.children);
-
-    if (originalCards.length < 2) return;
-
-    // Duplicate cards for seamless infinite scrolling
-    originalCards.forEach(card => {
-        track.appendChild(card.cloneNode(true));
-    });
-
-    let position = 0;
-    let loopWidth = 0;
-    let step = 0;
-    let lastTime = 0;
-    let isPaused = false;
-
-    const speed = 35; // Normal scrolling speed (pixels per second)
-
-    function calculateDimensions() {
-
-        const styles = getComputedStyle(track);
-        const gap = parseFloat(styles.columnGap) || 0;
-
-        const cardWidth = originalCards[0].getBoundingClientRect().width;
-
-        step = cardWidth + gap;
-
-        loopWidth = originalCards.reduce((total, card) => {
-            return total + card.getBoundingClientRect().width;
-        }, 0) + (gap * originalCards.length);
-
-        position = position % loopWidth;
-
-        track.style.transform = `translate3d(-${position}px, 0, 0)`;
-    }
-
-    function animate(timestamp) {
-
-        if (!lastTime) lastTime = timestamp;
-
-        const delta = Math.min((timestamp - lastTime) / 1000, 0.05);
-        lastTime = timestamp;
-
-        if (!isPaused && loopWidth > 0) {
-
-            position += speed * delta;
-
-            if (position >= loopWidth) {
-                position -= loopWidth;
-            }
-
-            track.style.transform = `translate3d(-${position}px, 0, 0)`;
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    // Pause on mouse hover
-    viewport.addEventListener("mouseenter", () => {
-        isPaused = true;
-    });
-
-    viewport.addEventListener("mouseleave", () => {
-        isPaused = false;
-    });
-
-    // Next arrow
-    nextBtn.addEventListener("click", () => {
-
-        position += step;
-
-        if (position >= loopWidth) {
-            position -= loopWidth;
-        }
-
-        track.style.transform = `translate3d(-${position}px, 0, 0)`;
-    });
-
-    // Previous arrow
-    prevBtn.addEventListener("click", () => {
-
-        position -= step;
-
-        if (position < 0) {
-            position += loopWidth;
-        }
-
-        track.style.transform = `translate3d(-${position}px, 0, 0)`;
-    });
-
-    // Recalculate on resize
-    window.addEventListener("resize", calculateDimensions);
-
-    calculateDimensions();
-
-    requestAnimationFrame(animate);
-}
-
-
-
-// ================= PROJECT POPUP =================
-
-function initializeProjectPopup() {
-
-    const modal = document.getElementById("projectModal");
-    if (!modal) {
-        console.error("Project popup HTML not found!");
-        return;
-    }
-
-    if (modal.dataset.initialized === "true") return;
-    modal.dataset.initialized = "true";
-
-    const mainImage = document.getElementById("modalMainImage");
-    const thumbnails = document.getElementById("modalThumbnails");
-
-    const projects = [
-        {
- name: "One Avenue",
-        category: "RESIDENTIAL PROJECT",
-        tagline: "Contemporary Living with Thoughtful Design",
-        structure: "G + 7 Floors",
-        type: "Residential Project",
-        location: "Chembur, Mumbai",
-        images: [
-            "images/One-Avenue/chembur-1.png",
-            "images/One-Avenue/chembur-2.png",
-            "images/One-Avenue/chembur-3.png",
-            "images/One-Avenue/chembur-4.png",
-            "images/One-Avenue/chembur-5.png",
-
-        ]
-        }, 
-        
-        {
-            name: "Asmita Business Park",
-            category: "COMMERCIAL PROJECT",
-            tagline: "Designed for Modern Businesses",
-            structure: "Commercial Building",
-            type: "Commercial Project",
-            location: "Goregaon (E), Mumbai",
-            images: ["images/project-2.png", "images/project-2-2.png", "images/project-2-3.png", "images/project-2-4.png", "images/project-2-5.png"]
-        },
-        {
-            name: "Asmita Greens",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "A Better Way to Experience Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Kandivali (E), Mumbai",
-            images: ["images/project-3.png", "images/project-3-2.png", "images/project-3-3.png", "images/project-3-4.png", "images/project-3-5.png"]
-        },
-        {
-            name: "Asmita Trade Centre",
-            category: "COMMERCIAL PROJECT",
-            tagline: "A Space for Business Growth",
-            structure: "Commercial Development",
-            type: "Commercial Project",
-            location: "Andheri (E), Mumbai",
-            images: ["images/project-4.png", "images/project-4-2.png", "images/project-4-3.png", "images/project-4-4.png", "images/project-4-5.png"]
-        },
-        {
-            name: "Asmita Residency",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "Comfortable Spaces, Thoughtful Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Borivali (W), Mumbai",
-            images: ["images/project-5.png", "images/project-5-2.png", "images/project-5-3.png", "images/project-5-4.png", "images/project-5-5.png"]
-        },
-        {
-            name: "Asmita Industrial Hub",
-            category: "INDUSTRIAL PROJECT",
-            tagline: "Infrastructure Built for Progress",
-            structure: "Industrial Development",
-            type: "Industrial Project",
-            location: "Bhiwandi, Thane",
-            images: ["images/project-6.png", "images/project-6-2.png", "images/project-6-3.png", "images/project-6-4.png", "images/project-6-5.png"]
-        }
-    ];
-
-    let activeProject = null;
-    let activeImage = 0;
-
-    function showImage(index) {
-        if (!activeProject) return;
-
-        activeImage = (index + activeProject.images.length) % activeProject.images.length;
-        mainImage.src = activeProject.images[activeImage];
-
-        mainImage.onerror = function () {
-            this.onerror = null;
-            this.src = activeProject.images[0];
-        };
-
-        thumbnails.querySelectorAll(".modal-thumbnail").forEach((btn, i) => {
-            btn.classList.toggle("active", i === activeImage);
-        });
-    }
-
-    function openModal(index) {
-        activeProject = projects[index];
-        if (!activeProject) return;
-
-document.getElementById("modalProjectName").textContent = activeProject.name;
-
-document.getElementById("modalTagline").textContent = activeProject.tagline;
-
-
-
-document.getElementById("modalLocation").textContent = activeProject.location;
-
-        thumbnails.innerHTML = "";
-
-        activeProject.images.forEach((src, i) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "modal-thumbnail";
-
-            const img = document.createElement("img");
-            img.src = src;
-            img.alt = activeProject.name + " image " + (i + 1);
-
-            img.onerror = function () {
-                this.onerror = null;
-                this.src = activeProject.images[0];
-            };
-
-            button.appendChild(img);
-            button.addEventListener("click", () => showImage(i));
-            thumbnails.appendChild(button);
-        });
-
-        showImage(0);
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.classList.add("modal-open");
-    }
-
-  // ================= POPUP PROJECT NAVIGATION =================
-
-
-    function closeModal() {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("modal-open");
-    }
-
-    // ================= EXPLORE PROJECT BUTTON =================
-
-const exploreProjectBtn = modal.querySelector(".explore-project-btn");
-
-if (exploreProjectBtn) {
-
-    exploreProjectBtn.addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        // Close project popup
-        closeModal();
-
-        // Smoothly scroll to Projects section
-        setTimeout(() => {
-
-            const projectsSection = document.getElementById("projects");
-
-            if (projectsSection) {
-                projectsSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
                 });
+
+
+                // Load contact footer
+                if (section.id === "contact") {
+
+                    const footer = doc.querySelector("footer");
+
+                    if (footer) {
+
+                        const footerClone = footer.cloneNode(true);
+
+                        fixPaths(footerClone, section.file);
+
+                        container.appendChild(footerClone);
+
+                    }
+
+                }
+
+
+                // Load the section's JavaScript
+                await loadSectionScript(section.js);
+
+
+                // Initialize the section functionality
+                const initializers = Array.isArray(section.initialize)
+                    ? section.initialize
+                    : [section.initialize];
+
+                initializers.forEach(function (functionName) {
+
+                    if (typeof window[functionName] === "function") {
+                        window[functionName]();
+                    } else {
+                        console.error(
+                            "Initializer not found:",
+                            functionName
+                        );
+                    }
+
+                });
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                container.innerHTML = `
+                    <div class="load-error">
+                        Unable to load ${section.id}.
+                        Check file path: ${section.file}
+                    </div>
+                `;
+
             }
 
-        }, 200);
-
-    });
-
-}
-
-
-    document.addEventListener("click", function (event) {
-        const card = event.target.closest(".project-card");
-        if (!card) return;
-
-        const index = Number(card.dataset.project);
-        if (Number.isInteger(index) && projects[index]) {
-            openModal(index);
         }
-    });
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    modal.querySelector(".project-modal-overlay").addEventListener("click", closeModal);
-
-// BLACK LEFT ARROW - PREVIOUS PROJECT
-document.getElementById("galleryPrev").addEventListener("click", () => {
-
-    const currentIndex = projects.indexOf(activeProject);
-
-    const previousIndex =
-        (currentIndex - 1 + projects.length) % projects.length;
-
-    openModal(previousIndex);
-
-});
 
 
-// BLACK RIGHT ARROW - NEXT PROJECT
-document.getElementById("galleryNext").addEventListener("click", () => {
+        // ================= INITIALIZE WEBSITE =================
 
-    const currentIndex = projects.indexOf(activeProject);
+        async function initializeWebsite() {
 
-    const nextIndex =
-        (currentIndex + 1) % projects.length;
+            // Load and initialize all sections in order
+            for (const section of sections) {
 
-    openModal(nextIndex);
+                await loadSection(section);
 
-});
+            }
 
-    document.addEventListener("keydown", function (event) {
-        if (!modal.classList.contains("active")) return;
-       if (event.key === "Escape") {
-    closeModal();
-}
+            console.log("Asmita Developers website loaded successfully!");
 
-if (event.key === "ArrowLeft") {
-    event.preventDefault();
-
-    const currentIndex = projects.indexOf(activeProject);
-    const previousIndex =
-        (currentIndex - 1 + projects.length) % projects.length;
-
-    openModal(previousIndex);
-}
-
-if (event.key === "ArrowRight") {
-    event.preventDefault();
-
-    const currentIndex = projects.indexOf(activeProject);
-    const nextIndex = (currentIndex + 1) % projects.length;
-
-    openModal(nextIndex);
-}
-    });
-
-    console.log("Project popup initialized successfully!");
-}
-
-
-// ================= TEAM CAROUSEL =================
-
-function initializeTeamCarousel() {
-
-    const carousel = document.querySelector("#team .team-carousel");
-
-    if (!carousel) {
-        console.error("Team carousel not found!");
-        return;
-    }
-
-    if (carousel.dataset.initialized === "true") return;
-
-    const track = carousel.querySelector(".team-track");
-    const cards = Array.from(track.querySelectorAll(".team-card"));
-    const prevBtn = carousel.querySelector(".team-prev");
-    const nextBtn = carousel.querySelector(".team-next");
-   const pagination = document.querySelector("#team .team-pagination");
-
-    if (!track || !cards.length || !prevBtn || !nextBtn || !pagination) {
-        console.error("Team carousel elements missing!");
-        return;
-    }
-
-    carousel.dataset.initialized = "true";
-
-    let currentIndex = 0;
-
-    function getVisibleCards() {
-        if (window.innerWidth <= 600) return 1;
-        if (window.innerWidth <= 1100) return 2;
-        return 4;
-    }
-
-    function updateCarousel() {
-
-        const visibleCards = getVisibleCards();
-        const maxIndex = Math.max(0, cards.length - visibleCards);
-
-        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
-
-const firstCard = cards[0];
-const currentCard = cards[currentIndex];
-
-const position =
-    currentCard.getBoundingClientRect().left -
-    firstCard.getBoundingClientRect().left;
-
-track.style.transform = `translateX(-${position}px)`;
-
-        prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex === maxIndex;
-
-        pagination.querySelectorAll(".team-dot").forEach((dot, index) => {
-            dot.classList.toggle("active", index === currentIndex);
-        });
-    }
-
-    function createPagination() {
-
-        pagination.innerHTML = "";
-
-        const maxIndex = Math.max(0, cards.length - getVisibleCards());
-
-        for (let i = 0; i <= maxIndex; i++) {
-
-            const dot = document.createElement("span");
-            dot.className = "team-dot";
-
-            dot.addEventListener("click", () => {
-                currentIndex = i;
-                updateCarousel();
-            });
-
-            pagination.appendChild(dot);
         }
-    }
-
-    nextBtn.addEventListener("click", () => {
-        const maxIndex = Math.max(0, cards.length - getVisibleCards());
-
-        if (currentIndex < maxIndex) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-
-    prevBtn.addEventListener("click", () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
-
-    window.addEventListener("resize", () => {
-        createPagination();
-        updateCarousel();
-    });
-
-    createPagination();
-    updateCarousel();
-
-    console.log("Team carousel initialized successfully!");
-}
 
 
-// ================= CONTACT WHATSAPP =================
+        // ================= START WEBSITE =================
 
-function initializeContactWhatsApp() {
-
-    const button = document.getElementById("whatsappSubmit");
-    const form = document.getElementById("contactForm");
-
-    if (!button || !form) return;
-
-    button.addEventListener("click", function () {
-
-        if (!form.reportValidity()) return;
-
-        const name = document.getElementById("contactName").value.trim();
-        const phone = document.getElementById("contactPhone").value.trim();
-        const project = document.getElementById("projectType").value;
-        const email = document.getElementById("contactEmail").value.trim();
-        const message = document.getElementById("contactMessage").value.trim();
-
-        const whatsappMessage =
-`Hello Asmita Developers,
-
-I am interested in your construction services.
-
-Name: ${name}
-Phone: ${phone}
-Project Type: ${project}
-Email: ${email}
-
-Project Requirements:
-${message}
-
-Please contact me regarding my inquiry.
-
-Thank you.`;
-
-        const whatsappURL =
-            "https://wa.me/919833224641?text=" +
-            encodeURIComponent(whatsappMessage);
-
-        window.open(whatsappURL, "_blank");
-    });
-}
-
-
-// ================= INITIALIZE WEBSITE =================
-
-async function initializeWebsite() {
-
-    // Load all sections first
-    for (const section of sections) {
-
-        await loadSection(section);
-
-    }
-
-initializeNavbar();
-
-initializeAboutTabs();
-
-// Initialize Process Scroll Animation
-initializeProcessAnimation();
-
-// Initialize Projects Carousel
-initializeProjectsCarousel();
-
-    // Initialize Project Popup
-initializeProjectPopup();
-
-// Initialize Team Carousel
-initializeTeamCarousel();
-
-initializeContactWhatsApp();
-
-
-
-
-    console.log("Asmita Developers website loaded successfully!");
-
-}
-
-
-// ================= START WEBSITE =================
-
-initializeWebsite();
+        initializeWebsite();
 
     </script>
 
