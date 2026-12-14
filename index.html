@@ -663,70 +663,238 @@ function initializeProjectPopup() {
     const mainImage = document.getElementById("modalMainImage");
     const thumbnails = document.getElementById("modalThumbnails");
 
-    const projects = [
-        {
- name: "One Avenue",
+    
+const projects = [
+
+    // PROJECT 1
+    {
+        name: "One Avenue",
         category: "RESIDENTIAL PROJECT",
         tagline: "Contemporary Living with Thoughtful Design",
         structure: "G + 7 Floors",
         type: "Residential Project",
         location: "Chembur, Mumbai",
+
+        features: [
+            {
+                title: "Contemporary Architecture",
+                desc: "Modern architectural design with a distinctive building elevation."
+            },
+            {
+                title: "Thoughtful Space Planning",
+                desc: "Well-planned residential spaces designed for comfortable living."
+            },
+            {
+                title: "Modern Lifestyle",
+                desc: "A contemporary residential concept for everyday living."
+            },
+            {
+                title: "Urban Connectivity",
+                desc: "Located in Chembur with access to the surrounding city."
+            }
+        ],
+
         images: [
             "images/One-Avenue/chembur-1.png",
             "images/One-Avenue/chembur-2.png",
             "images/One-Avenue/chembur-3.png",
             "images/One-Avenue/chembur-4.png",
-            "images/One-Avenue/chembur-5.png",
-
+            "images/One-Avenue/chembur-5.png"
         ]
-        }, 
-        
-        {
-            name: "Asmita Business Park",
-            category: "COMMERCIAL PROJECT",
-            tagline: "Designed for Modern Businesses",
-            structure: "Commercial Building",
-            type: "Commercial Project",
-            location: "Goregaon (E), Mumbai",
-            images: ["images/project-2.png", "images/project-2-2.png", "images/project-2-3.png", "images/project-2-4.png", "images/project-2-5.png"]
-        },
-        {
-            name: "Asmita Greens",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "A Better Way to Experience Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Kandivali (E), Mumbai",
-            images: ["images/project-3.png", "images/project-3-2.png", "images/project-3-3.png", "images/project-3-4.png", "images/project-3-5.png"]
-        },
-        {
-            name: "Asmita Trade Centre",
-            category: "COMMERCIAL PROJECT",
-            tagline: "A Space for Business Growth",
-            structure: "Commercial Development",
-            type: "Commercial Project",
-            location: "Andheri (E), Mumbai",
-            images: ["images/project-4.png", "images/project-4-2.png", "images/project-4-3.png", "images/project-4-4.png", "images/project-4-5.png"]
-        },
-        {
-            name: "Asmita Residency",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "Comfortable Spaces, Thoughtful Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Borivali (W), Mumbai",
-            images: ["images/project-5.png", "images/project-5-2.png", "images/project-5-3.png", "images/project-5-4.png", "images/project-5-5.png"]
-        },
-        {
-            name: "Asmita Industrial Hub",
-            category: "INDUSTRIAL PROJECT",
-            tagline: "Infrastructure Built for Progress",
-            structure: "Industrial Development",
-            type: "Industrial Project",
-            location: "Bhiwandi, Thane",
-            images: ["images/project-6.png", "images/project-6-2.png", "images/project-6-3.png", "images/project-6-4.png", "images/project-6-5.png"]
-        }
-    ];
+    },
+
+
+    // PROJECT 2
+    {
+        name: "Empire Centrum",
+        category: "COMMERCIAL PROJECT",
+        tagline: "Designed for Modern Businesses",
+        structure: "Commercial Building",
+        type: "Commercial Project",
+        location: "Ambernath, Mumbai",
+
+        features: [
+            {
+                title: "Professional Workspaces",
+                desc: "Commercial spaces designed for modern business activities."
+            },
+            {
+                title: "Contemporary Architecture",
+                desc: "A modern commercial building with a distinctive architectural identity."
+            },
+            {
+                title: "Business Environment",
+                desc: "A professional setting for businesses and enterprises."
+            },
+            {
+                title: "Commercial Space Planning",
+                desc: "Thoughtfully planned spaces for professional use."
+            }
+        ],
+
+        images: [
+            "images/empire-centrum/ambernath-1.png",
+            "images/empire-centrum/ambernath-2.png",
+            "images/empire-centrum/ambernath-3.png",
+            "images/empire-centrum/ambernath-4.png",
+            "images/empire-centrum/ambernath-5.png"
+        ]
+    },
+
+
+    // PROJECT 3
+    {
+        name: "Asmita Greens",
+        category: "RESIDENTIAL PROJECT",
+        tagline: "A Better Way to Experience Living",
+        structure: "Residential Development",
+        type: "Residential Project",
+        location: "Kandivali (E), Mumbai",
+
+        features: [
+            {
+                title: "Nature-Inspired Living",
+                desc: "A residential concept inspired by green surroundings."
+            },
+            {
+                title: "Peaceful Environment",
+                desc: "A welcoming residential environment for everyday comfort."
+            },
+            {
+                title: "Functional Living Spaces",
+                desc: "Thoughtfully planned spaces for modern residential needs."
+            },
+            {
+                title: "Contemporary Design",
+                desc: "Modern architectural styling with a focus on comfortable living."
+            }
+        ],
+
+        images: [
+            "images/project-3.png",
+            "images/project-3-2.png",
+            "images/project-3-3.png",
+            "images/project-3-4.png",
+            "images/project-3-5.png"
+        ]
+    },
+
+
+    // PROJECT 4
+    {
+        name: "Asmita Trade Centre",
+        category: "COMMERCIAL PROJECT",
+        tagline: "A Space for Business Growth",
+        structure: "Commercial Development",
+        type: "Commercial Project",
+        location: "Andheri (E), Mumbai",
+
+        features: [
+            {
+                title: "Commercial Destination",
+                desc: "A dedicated commercial development for business activities."
+            },
+            {
+                title: "Retail & Office Spaces",
+                desc: "Commercial space planning for professional requirements."
+            },
+            {
+                title: "Modern Building Design",
+                desc: "Contemporary architecture with a professional appearance."
+            },
+            {
+                title: "Business-Oriented Planning",
+                desc: "Spaces designed around commercial functionality."
+            }
+        ],
+
+        images: [
+            "images/project-4.png",
+            "images/project-4-2.png",
+            "images/project-4-3.png",
+            "images/project-4-4.png",
+            "images/project-4-5.png"
+        ]
+    },
+
+
+    // PROJECT 5
+    {
+        name: "Asmita Residency",
+        category: "RESIDENTIAL PROJECT",
+        tagline: "Comfortable Spaces, Thoughtful Living",
+        structure: "Residential Development",
+        type: "Residential Project",
+        location: "Borivali (W), Mumbai",
+
+        features: [
+            {
+                title: "Refined Residential Design",
+                desc: "A modern residential development with a clean architectural style."
+            },
+            {
+                title: "Comfortable Homes",
+                desc: "Living spaces planned around everyday residential needs."
+            },
+            {
+                title: "Family-Friendly Living",
+                desc: "A residential concept focused on comfortable family living."
+            },
+            {
+                title: "Smart Space Utilization",
+                desc: "Functional planning for practical everyday use."
+            }
+        ],
+
+        images: [
+            "images/project-5.png",
+            "images/project-5-2.png",
+            "images/project-5-3.png",
+            "images/project-5-4.png",
+            "images/project-5-5.png"
+        ]
+    },
+
+
+    // PROJECT 6
+    {
+        name: "Asmita Industrial Hub",
+        category: "INDUSTRIAL PROJECT",
+        tagline: "Infrastructure Built for Progress",
+        structure: "Industrial Development",
+        type: "Industrial Project",
+        location: "Bhiwandi, Thane",
+
+        features: [
+            {
+                title: "Industrial Infrastructure",
+                desc: "A development planned for industrial and business activities."
+            },
+            {
+                title: "Functional Layouts",
+                desc: "Space planning focused on industrial requirements."
+            },
+            {
+                title: "Operational Efficiency",
+                desc: "An industrial concept focused on practical space utilization."
+            },
+            {
+                title: "Business & Logistics",
+                desc: "A location suited to industrial and logistics-related activities."
+            }
+        ],
+
+        images: [
+            "images/project-6.png",
+            "images/project-6-2.png",
+            "images/project-6-3.png",
+            "images/project-6-4.png",
+            "images/project-6-5.png"
+        ]
+    }
+
+];
+
 
     let activeProject = null;
     let activeImage = 0;
@@ -758,6 +926,41 @@ document.getElementById("modalTagline").textContent = activeProject.tagline;
 
 
 document.getElementById("modalLocation").textContent = activeProject.location;
+
+// ================= PROJECT FEATURES =================
+
+const featureIcons = [
+    "fa-building",
+    "fa-layer-group",
+    "fa-shield-halved",
+    "fa-location-dot"
+];
+
+activeProject.features.forEach((feature, index) => {
+
+    const number = index + 1;
+
+    const title = document.getElementById(
+        `modalFeatureTitle${number}`
+    );
+
+    const desc = document.getElementById(
+        `modalFeatureDesc${number}`
+    );
+
+    const icon = modal.querySelectorAll(
+        ".modal-feature-icon i"
+    )[index];
+
+    if (title) title.textContent = feature.title;
+
+    if (desc) desc.textContent = feature.desc;
+
+    if (icon) {
+        icon.className = `fa-solid ${featureIcons[index]}`;
+    }
+
+});
 
         thumbnails.innerHTML = "";
 
