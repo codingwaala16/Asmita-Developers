@@ -172,7 +172,7 @@ a {
 /* BLACK NAVBAR AFTER ABOUT STARTS */
 
 .navbar.scrolled {
-    background:  #023540;
+    background:  #02171c;
 
     box-shadow: 0 5px 25px  #023540;
 }
@@ -1715,7 +1715,13 @@ a {
 
 /* After Scroll */
 .navbar.scrolled {
-    background: #023540 !important;
+    background: #02171c !important;
+    background: linear-gradient(
+        110deg,
+        #02171c 0%,
+        #03252d 50%,
+        #02171c 100%
+    ) !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
 }
 
@@ -2625,3 +2631,6 @@ max-height: 1100px !important;
         display: none !important;
     }
 }
+
+
+

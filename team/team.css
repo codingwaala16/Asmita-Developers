@@ -180,12 +180,12 @@
 
 .experience-badge {
     position: absolute;
-    top: 5px;
-    left: 4px;
+    top: 0;
+    left: 0 ;
     z-index: 2;
 
-    min-width: 76px;
-    min-height: 68px;
+    min-width: 10px;
+    min-height: 10px;
     padding: 9px 11px;
 
     display: flex;

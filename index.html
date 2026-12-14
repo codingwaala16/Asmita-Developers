@@ -366,22 +366,7 @@
                 });
 
 
-                // Load contact footer
-                if (section.id === "contact") {
-
-                    const footer = doc.querySelector("footer");
-
-                    if (footer) {
-
-                        const footerClone = footer.cloneNode(true);
-
-                        fixPaths(footerClone, section.file);
-
-                        container.appendChild(footerClone);
-
-                    }
-
-                }
+                
 
 
                 // Load the section's JavaScript
