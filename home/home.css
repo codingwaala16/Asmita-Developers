@@ -2634,3 +2634,169 @@ max-height: 1100px !important;
 
 
 
+
+/* =========================================
+   FINAL LOGO ALIGNMENT FIX
+   DESKTOP + TABLET + MOBILE
+========================================= */
+
+/* DESKTOP */
+@media screen and (min-width: 1101px) {
+
+    .nav-container {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+    }
+
+    .nav-container .logo {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        justify-self: start !important;
+    }
+
+    .nav-container .logo img {
+        width: 190px !important;
+        height: 75px !important;
+        object-fit: contain !important;
+        object-position: center !important;
+        display: block !important;
+    }
+}
+
+/* TABLET */
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    .nav-container {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+
+    .nav-container .logo {
+        margin-left: 0 !important;
+    }
+
+    .nav-container .logo img {
+        width: 170px !important;
+        height: 70px !important;
+        object-fit: contain !important;
+    }
+}
+
+/* MOBILE */
+@media screen and (max-width: 768px) {
+
+    .nav-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .nav-container .logo {
+        margin-left: 0 !important;
+    }
+
+    .nav-container .logo img {
+        width: 150px !important;
+        height: 60px !important;
+        object-fit: contain !important;
+    }
+}
+
+
+/* =========================================
+   FINAL MAIN NAVBAR LOGO SPACING FIX
+   SIDEBAR MUST REMAIN UNCHANGED
+========================================= */
+
+/* DESKTOP */
+@media screen and (min-width: 1101px) {
+
+    .navbar > .nav-container {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+    }
+
+    .navbar > .nav-container > .logo {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .navbar > .nav-container > .logo img {
+        width: 190px !important;
+        height: 75px !important;
+        object-fit: contain !important;
+        object-position: center !important;
+    }
+}
+
+/* TABLET */
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    .navbar > .nav-container {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+
+    .navbar > .nav-container > .logo {
+        margin-left: 0 !important;
+    }
+
+    .navbar > .nav-container > .logo img {
+        width: 170px !important;
+        height: 70px !important;
+        object-fit: contain !important;
+    }
+}
+
+/* MOBILE MAIN NAVBAR ONLY */
+@media screen and (max-width: 768px) {
+
+    .navbar > .nav-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .navbar > .nav-container > .logo {
+        margin-left: 0 !important;
+    }
+
+    .navbar > .nav-container > .logo img {
+        width: 150px !important;
+        height: 60px !important;
+        object-fit: contain !important;
+    }
+}
+
+
+/* =========================================
+   MOBILE SIDEBAR - CENTER ALIGNMENT
+   KEEP EXISTING SIDEBAR POSITION & SPACING
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* CENTER SIDEBAR LOGO */
+     .sidebar-logo {
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .nav-links .sidebar-logo img {
+        object-position: center !important;
+        margin: 0 auto !important;
+    }
+
+
+
+    /* CENTER MENU ICONS */
+    .nav-links > a i {
+        margin-right: 9px !important;
+        margin-left: 0 !important;
+    }
+
+    /* CENTER GET A QUOTE BUTTON CONTENT */
+    .nav-links > a.sidebar-quote {
+        justify-content: center !important;
+        text-align: center !important;
+    }
+}
