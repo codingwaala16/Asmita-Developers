@@ -790,3 +790,27 @@
     }
 
 }
+
+
+
+
+/* =========================================
+   IPHONE 16 - GOOGLE MAP ZOOM
+   393 x 852
+========================================= */
+
+@media screen and (width: 393px) and (height: 852px) {
+
+    .contact-map {
+        width: 100% !important;
+        height: 400px !important;
+        overflow: hidden;
+    }
+
+    .contact-map iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0;
+    }
+
+}

@@ -157,11 +157,11 @@ function initializeProjectPopup() {
             type: "Commercial Project",
             location: "Goregaon (E), Mumbai",
             images: [
-                "images/project-2.png",
-                "images/project-2-2.png",
-                "images/project-2-3.png",
-                "images/project-2-4.png",
-                "images/project-2-5.png"
+                "images/One-Avenue/chembur-1.png",
+                "images/One-Avenue/chembur-2.png",
+                "images/One-Avenue/chembur-3.png",
+                "images/One-Avenue/chembur-4.png",
+                "images/One-Avenue/chembur-5.png"
             ]
         },
         {
@@ -172,11 +172,11 @@ function initializeProjectPopup() {
             type: "Residential Project",
             location: "Kandivali (E), Mumbai",
             images: [
-                "images/project-3.png",
-                "images/project-3-2.png",
-                "images/project-3-3.png",
-                "images/project-3-4.png",
-                "images/project-3-5.png"
+                "images/One-Avenue/chembur-1.png",
+                "images/One-Avenue/chembur-2.png",
+                "images/One-Avenue/chembur-3.png",
+                "images/One-Avenue/chembur-4.png",
+                "images/One-Avenue/chembur-5.png"
             ]
         },
         {
@@ -187,11 +187,11 @@ function initializeProjectPopup() {
             type: "Commercial Project",
             location: "Andheri (E), Mumbai",
             images: [
-                "images/project-4.png",
-                "images/project-4-2.png",
-                "images/project-4-3.png",
-                "images/project-4-4.png",
-                "images/project-4-5.png"
+                "images/One-Avenue/chembur-1.png",
+                "images/One-Avenue/chembur-2.png",
+                "images/One-Avenue/chembur-3.png",
+                "images/One-Avenue/chembur-4.png",
+                "images/One-Avenue/chembur-5.png"
             ]
         },
         {
@@ -202,11 +202,11 @@ function initializeProjectPopup() {
             type: "Residential Project",
             location: "Borivali (W), Mumbai",
             images: [
-                "images/project-5.png",
-                "images/project-5-2.png",
-                "images/project-5-3.png",
-                "images/project-5-4.png",
-                "images/project-5-5.png"
+                "images/One-Avenue/chembur-1.png",
+                "images/One-Avenue/chembur-2.png",
+                "images/One-Avenue/chembur-3.png",
+                "images/One-Avenue/chembur-4.png",
+                "images/One-Avenue/chembur-5.png"
             ]
         },
         {
@@ -217,11 +217,11 @@ function initializeProjectPopup() {
             type: "Industrial Project",
             location: "Bhiwandi, Thane",
             images: [
-                "images/project-6.png",
-                "images/project-6-2.png",
-                "images/project-6-3.png",
-                "images/project-6-4.png",
-                "images/project-6-5.png"
+                "images/One-Avenue/chembur-1.png",
+                "images/One-Avenue/chembur-2.png",
+                "images/One-Avenue/chembur-3.png",
+                "images/One-Avenue/chembur-4.png",
+                "images/One-Avenue/chembur-5.png"
             ]
         }
     ];
