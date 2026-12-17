@@ -102,7 +102,9 @@
 ========================================== */
 
 .team-card {
-    flex: 0 0 calc((100% - 72px) / 4);
+    flex: 0 0 calc((100% - 73px) / 4);
+     /* flex: 0 0 calc(33.333% - 15px); */
+    /* width: calc(33.333% - 15px); */
     min-width: 0;
     position: relative;
     display: flex;
@@ -588,3 +590,5 @@
         transition: none;
     }
 }
+
+

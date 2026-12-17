@@ -27,12 +27,11 @@
 .contact-section::before {
     content: "";
     position: absolute;
-
     z-index: -1;
     top: 0;
     right: 0;
 
-    width: 20%;
+    width: 30%;
     height: 100%;
 
     background:
@@ -40,9 +39,9 @@
             90deg,
             #02171c 0%,
             rgba(2, 23, 28, 0.55) 35%,
-            rgba(2, 23, 28, 0.10) 100%
+            rgba(2, 23, 28, 0.15) 100%
         ),
-        url("../images/contact1.png") center/cover no-repeat;
+        url("../images/contact1.png") center center / cover no-repeat;
 }
 
 

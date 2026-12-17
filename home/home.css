@@ -2810,6 +2810,16 @@ max-height: 1100px !important;
 }
 
 .navbar.scrolled {
-    background: #000000 !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+    background: linear-gradient(
+        110deg,
+        #001f26 0%,
+        #003b46 35%,
+        #005568 70%,
+        #00313d 100%
+    ) !important;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.30) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
+
