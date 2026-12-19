@@ -726,15 +726,19 @@ function initializeProjectPopup() {
         ]
         }, 
         
-        {
-            name: "Asmita Business Park",
-            category: "COMMERCIAL PROJECT",
-            tagline: "Designed for Modern Businesses",
-            structure: "Commercial Building",
-            type: "Commercial Project",
-            location: "Goregaon (E), Mumbai",
-            images: ["images/project-2.png", "images/project-2-2.png", "images/project-2-3.png", "images/project-2-4.png", "images/project-2-5.png"]
-        },
+       {
+    name: "Asmita Business Park",
+    category: "COMMERCIAL PROJECT",
+    tagline: "Designed for Modern Businesses",
+    structure: "Commercial Building",
+    type: "Commercial Project",
+    location: "Goregaon (E), Mumbai",
+
+    images: [
+        "images/empire-centrum/ambernath-1.png",
+        "images/empire-centrum/ambernath-2.png"
+    ]
+},
         {
             name: "Asmita Greens",
             category: "RESIDENTIAL PROJECT",
@@ -792,18 +796,24 @@ function initializeProjectPopup() {
         });
     }
 
-    function openModal(index) {
-        activeProject = projects[index];
-        if (!activeProject) return;
+function openModal(index, cardImageSrc = null) {
 
-document.getElementById("modalProjectName").textContent = activeProject.name;
+    activeProject = projects[index];
 
-document.getElementById("modalTagline").textContent = activeProject.tagline;
+    if (!activeProject) return;
 
+    // Card ki image ko gallery ki first image banao
+    if (cardImageSrc) {
+        activeProject.images[0] = cardImageSrc;
+    }
 
+    activeImage = 0;
 
-document.getElementById("modalLocation").textContent = activeProject.location;
+    document.getElementById("modalProjectName").textContent = activeProject.name;
+    document.getElementById("modalTagline").textContent = activeProject.tagline;
+    document.getElementById("modalLocation").textContent = activeProject.location;
 
+    // Baaki existing openModal code same rakho
         thumbnails.innerHTML = "";
 
         activeProject.images.forEach((src, i) => {
@@ -872,15 +882,31 @@ if (exploreProjectBtn) {
 }
 
 
-    document.addEventListener("click", function (event) {
-        const card = event.target.closest(".project-card");
-        if (!card) return;
+ 
+document.addEventListener("click", function (event) {
 
-        const index = Number(card.dataset.project);
-        if (Number.isInteger(index) && projects[index]) {
-            openModal(index);
-        }
-    });
+    const card = event.target.closest(".project-card");
+
+    if (!card) return;
+
+    const index = Number(card.dataset.project);
+
+    if (Number.isInteger(index) && projects[index]) {
+
+        const cardImage = card.querySelector(".project-image img");
+
+        const imageURL = cardImage.getAttribute("src");
+
+        const finalImageURL = new URL(
+            imageURL,
+            document.baseURI
+        ).href;
+
+        openModal(index, finalImageURL);
+    }
+
+});
+
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
     modal.querySelector(".project-modal-overlay").addEventListener("click", closeModal);
