@@ -133,98 +133,125 @@ function initializeProjectPopup() {
     const mainImage = document.getElementById("modalMainImage");
     const thumbnails = document.getElementById("modalThumbnails");
 
-    const projects = [
-        {
-            name: "One Avenue",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "Contemporary Living with Thoughtful Design",
-            structure: "G + 7 Floors",
-            type: "Residential Project",
-            location: "Chembur, Mumbai",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        },
-        {
-            name: "Asmita Business Park",
-            category: "COMMERCIAL PROJECT",
-            tagline: "Designed for Modern Businesses",
-            structure: "Commercial Building",
-            type: "Commercial Project",
-            location: "Goregaon (E), Mumbai",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        },
-        {
-            name: "Asmita Greens",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "A Better Way to Experience Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Kandivali (E), Mumbai",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        },
-        {
-            name: "Asmita Trade Centre",
-            category: "COMMERCIAL PROJECT",
-            tagline: "A Space for Business Growth",
-            structure: "Commercial Development",
-            type: "Commercial Project",
-            location: "Andheri (E), Mumbai",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        },
-        {
-            name: "Asmita Residency",
-            category: "RESIDENTIAL PROJECT",
-            tagline: "Comfortable Spaces, Thoughtful Living",
-            structure: "Residential Development",
-            type: "Residential Project",
-            location: "Borivali (W), Mumbai",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        },
-        {
-            name: "Asmita Industrial Hub",
-            category: "INDUSTRIAL PROJECT",
-            tagline: "Infrastructure Built for Progress",
-            structure: "Industrial Development",
-            type: "Industrial Project",
-            location: "Bhiwandi, Thane",
-            images: [
-                "images/One-Avenue/chembur-1.png",
-                "images/One-Avenue/chembur-2.png",
-                "images/One-Avenue/chembur-3.png",
-                "images/One-Avenue/chembur-4.png",
-                "images/One-Avenue/chembur-5.png"
-            ]
-        }
-    ];
+   const projects = [
+
+    // ================= PROJECT 1 =================
+    {
+        name: "One Avenue",
+        category: "RESIDENTIAL PROJECT",
+        tagline: "Contemporary Living with Thoughtful Design",
+        structure: "G + 7 Floors",
+        type: "Residential Project",
+        location: "Chembur, Mumbai",
+        images: [
+            "images/one-Avenue/chembur-1.png",
+            "images/one-Avenue/chembur-2.png",
+            "images/one-Avenue/chembur-3.png",
+            "images/one-Avenue/chembur-4.png",
+            "images/one-Avenue/chembur-5.png"
+        ]
+    },
+
+    // ================= PROJECT 2 =================
+    {
+        name: "MEPF Infra – Empire Centrum",
+        category: "INDUSTRIAL PROJECT",
+        tagline: "Designed for Modern Businesses",
+        structure: "Industrial Building",
+        type: "Industrial Project",
+        location: "Ambernath (W), Maharashtra",
+        images: [
+            "images/empire-centrum/ambernath-1.png",
+            "images/empire-centrum/ambernath-2.png",
+            "images/empire-centrum/ambernath-3.png",
+            "images/empire-centrum/ambernath-4.png",
+            "images/empire-centrum/ambernath-5.png"
+        ]
+    },
+
+    // ================= PROJECT 3 =================
+    {
+        name: "Empire Centrum – Chola",
+        category: "INDUSTRIAL PROJECT",
+        tagline: "Built for Modern Infrastructure",
+        structure: "Industrial Building",
+        type: "Industrial Project",
+        location: "Ambernath, Maharashtra",
+        images: [
+            "images/empire-centrum-chola/ambernath-1.png",
+            "images/empire-centrum-chola/ambernath-2.png",
+            "images/empire-centrum-chola/ambernath-3.png",
+            "images/empire-centrum-chola/ambernath-4.png",
+            "images/empire-centrum-chola/ambernath-5.png"
+        ]
+    },
+
+    // ================= PROJECT 4 =================
+    {
+        name: "Empire Homes",
+        category: "RESIDENTIAL PROJECT",
+        tagline: "Designed for Modern Living",
+        structure: "Residential Building",
+        type: "Residential Project",
+        location: "Ujjain, Madhya Pradesh",
+        images: [
+            "images/empire-homes/ujjain-1.png",
+            "images/empire-homes/ujjain-2.png",
+            "images/empire-homes/ujjain-3.png",
+            "images/empire-homes/ujjain-4.png",
+            "images/empire-homes/ujjain-5.png"
+        ]
+    },
+
+// ================= PROJECT 5 =================
+{
+    name: "Empire Homes – Patliputra",
+    category: "RESIDENTIAL PROJECT",
+    tagline: "Designed for Modern Living",
+    structure: "Residential Building",
+    location: "Ambernath, Maharashtra",
+    images: [
+        "images/empire-homes-patliputra/ambernath-1.png",
+        "images/empire-homes-patliputra/ambernath-2.png",
+        "images/empire-homes-patliputra/ambernath-3.png",
+        "images/empire-homes-patliputra/ambernath-4.png",
+        "images/empire-homes-patliputra/ambernath-5.png"
+    ]
+},
+
+// ================= PROJECT 6 =================
+{
+    name: "XRBIA – Phase 2",
+    category: "RESIDENTIAL PROJECT",
+    tagline: "Designed for Contemporary Living",
+    structure: "Residential Building",
+    location: "Hinjewadi, Pune",
+    images: [
+        "images/xrbia-phase-2/pune-1.png",
+        "images/xrbia-phase-2/pune-2.png",
+        "images/xrbia-phase-2/pune-3.png",
+        "images/xrbia-phase-2/pune-4.png",
+        "images/xrbia-phase-2/pune-5.png"
+    ]
+},
+
+// ================= PROJECT 7 =================
+{
+    name: "Empire Industrial Centrum – Sales Office",
+    category: "COMMERCIAL PROJECT",
+    tagline: "Designed for a Modern Business Experience",
+    structure: "Sales Office",
+    location: "Ambernath, Maharashtra",
+    images: [
+        "images/empire-centrum-sales-office/ambernath-1.png",
+        "images/empire-centrum-sales-office/ambernath-2.png",
+        "images/empire-centrum-sales-office/ambernath-3.png",
+        "images/empire-centrum-sales-office/ambernath-4.png",
+        "images/empire-centrum-sales-office/ambernath-5.png"
+    ]
+}
+
+];
 
     let activeProject = null;
     let activeImage = 0;
