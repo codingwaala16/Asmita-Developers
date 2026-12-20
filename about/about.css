@@ -1,52 +1,26 @@
-
 /* =====================================
-   1. GLOBAL SETTINGS
+   ABOUT SECTION
+   (navbar, footer and page-level styles live in home.css)
 ===================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-html {
-    scroll-behavior: smooth;
-}
+/* =====================================
+   0. PAGE-LEVEL OVERRIDES
+   These were in the old about.css and quietly change the navbar
+   and default text colour. Kept so the site looks exactly the same.
+===================================== */
 
 body {
-    font-family: "DM Sans", Arial, sans-serif;
     color: #172b33;
-    background: #ffffff;
-    overflow-x: hidden;
 }
-
-a {
-    text-decoration: none;
-}
-
-
-/* =====================================
-   2. NAVBAR
-===================================== */
 
 .navbar {
-    width: 100%;
     height: 90px;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: #ffffff;
-
-    box-shadow: 0 3px 20px rgba(0,0,0,0.07);
 }
 
 .nav-container {
-    width: 100%;
     max-width: 1400px;
     height: 100%;
-
     margin: auto;
     padding: 0 35px;
 
@@ -55,167 +29,18 @@ a {
     justify-content: space-between;
 }
 
-
-/* LOGO */
-
-.logo img {
-    width: 235px;
-    height: 75px;
-
-    object-fit: contain;
-    object-position: left center;
-}
-
-
-/* NAV LINKS */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.nav-links a {
-    color: #073f4d;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    position: relative;
-    transition: 0.3s;
-}
-
-.nav-links a:not(.quote-btn)::after {
-    content: "";
-
-    position: absolute;
-    bottom: -9px;
-    left: 0;
-
-    width: 0;
-    height: 2px;
-
-    background: #f47b08;
-
-    transition: 0.3s;
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-    width: 100%;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #f47b08;
-}
-
-
-/* QUOTE BUTTON */
-
-.nav-links .quote-btn {
-    background: #f47b08;
-    color: white;
-
-    padding: 14px 23px;
-
-    border-radius: 30px;
-    transition: 0.3s;
-}
-
-.nav-links .quote-btn:hover {
-    background: #d96600;
-    color: white;
-}
-
-
-/* MENU BUTTON */
-
-.menu-toggle {
-    display: none;
-    border: none;
-    background: none;
-    cursor: pointer;
-}
-
 .menu-toggle span {
     display: block;
-
     width: 26px;
     height: 3px;
-
     background: #073f4d;
-
     margin: 5px;
     border-radius: 5px;
 }
 
 
 /* =====================================
-   3. ABOUT HERO
-===================================== */
-
-.about-hero {
-    min-height: 250px;
-
-    display: flex;
-    align-items: center;
-
-    padding: 50px 7%;
-
-    position: relative;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(3, 45, 59, 0.96),
-            rgba(3, 45, 59, 0.78)
-        ),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85");
-
-    background-size: cover;
-    background-position: center;
-}
-
-.about-hero-content {
-    max-width: 1300px;
-    width: 100%;
-    margin: auto;
-}
-
-.about-hero-content > p:first-child {
-    color: #ffab57;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 18px;
-}
-
-.about-hero h1 {
-    font-size: 48px;
-    color: #ffffff;
-
-    font-weight: 800;
-}
-
-.about-hero h1 span {
-    color: #ff922e;
-}
-
-.about-hero .hero-text {
-    color: #e1eaed;
-
-    font-size: 16px;
-
-    margin-top: 12px;
-}
-
-
-/* =====================================
-   4. ABOUT MAIN SECTION
+   1. MAIN SECTION
 ===================================== */
 
 .about-section {
@@ -229,46 +54,34 @@ a {
     margin: auto;
 
     display: grid;
-
     grid-template-columns: 0.95fr 1.05fr;
-
     gap: 65px;
-
     align-items: center;
 }
 
 
 /* =====================================
-   5. LEFT SIDE IMAGE
+   2. LEFT SIDE IMAGE
 ===================================== */
 
 .about-image {
     height: 490px;
-
     position: relative;
-
     border-radius: 14px;
 }
 
 .about-image img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-
     border-radius: 14px;
-
     display: block;
 }
 
-
-/* IMAGE ACCENT */
-
+/* Orange corner accent */
 .about-image::before {
     content: "";
-
     position: absolute;
-
     top: -12px;
     left: -12px;
 
@@ -277,16 +90,12 @@ a {
 
     border-top: 5px solid #f47b08;
     border-left: 5px solid #f47b08;
-
     border-radius: 14px 0 0 0;
 }
 
-
-/* IMAGE EXPERIENCE BOX */
-
+/* Experience box on image */
 .image-label {
     position: absolute;
-
     bottom: 25px;
     left: -20px;
 
@@ -294,17 +103,13 @@ a {
     color: white;
 
     padding: 20px 26px;
-
     border-left: 5px solid #f47b08;
-
     border-radius: 5px;
 }
 
 .image-label span {
     display: block;
-
     color: #ff922e;
-
     font-size: 35px;
     font-weight: 800;
 }
@@ -317,7 +122,7 @@ a {
 
 
 /* =====================================
-   6. RIGHT SIDE CONTENT
+   3. RIGHT SIDE CONTENT
 ===================================== */
 
 .about-content {
@@ -326,26 +131,17 @@ a {
 
 .section-tag {
     color: #f47b08;
-
     font-size: 12px;
     font-weight: 800;
-
     letter-spacing: 2.5px;
-
     margin-bottom: 14px;
 }
 
-
-/* HEADING */
-
 .about-content > h2 {
     color: #073f4d;
-
     font-size: 46px;
     font-weight: 800;
-
     line-height: 1.2;
-
     margin-bottom: 28px;
 }
 
@@ -355,42 +151,33 @@ a {
 
 
 /* =====================================
-   7. ABOUT TABS
+   4. TABS
 ===================================== */
 
 .about-tabs {
     display: flex;
     align-items: center;
-
     gap: 10px;
 
     margin-bottom: 27px;
-
-    border-bottom: 1px solid #e1e6e8;
-
     padding-bottom: 15px;
+    border-bottom: 1px solid #e1e6e8;
 }
 
 .tab-btn {
     padding: 12px 17px;
 
     border: 1px solid #dfe5e7;
-
+    border-radius: 30px;
     background: #ffffff;
 
-    border-radius: 30px;
-
     color: #173b46;
-
     font-family: inherit;
-
     font-size: 12px;
     font-weight: 700;
-
     white-space: nowrap;
 
     cursor: pointer;
-
     transition: 0.3s;
 }
 
@@ -401,22 +188,18 @@ a {
 
 .tab-btn.active {
     background: #f47b08;
-
     border-color: #f47b08;
-
     color: white;
-
-    box-shadow: 0 5px 15px rgba(244,123,8,0.18);
+    box-shadow: 0 5px 15px rgba(244, 123, 8, 0.18);
 }
 
 
 /* =====================================
-   8. TAB CONTENT
+   5. TAB CONTENT
 ===================================== */
 
 .tab-content {
     display: none;
-
     animation: fadeContent 0.35s ease;
 }
 
@@ -425,41 +208,27 @@ a {
 }
 
 @keyframes fadeContent {
-
     from {
         opacity: 0;
         transform: translateY(10px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
-
-
-/* CONTENT HEADING */
 
 .tab-content h3 {
     font-size: 21px;
     font-weight: 800;
-
     color: #073f4d;
-
     margin-bottom: 14px;
 }
 
-
-/* CONTENT PARAGRAPH */
-
 .tab-content p {
     font-size: 14px;
-
     line-height: 1.9;
-
     color: #637177;
-
     margin-bottom: 13px;
 }
 
@@ -467,21 +236,17 @@ a {
     color: #073f4d;
 }
 
-
-/* VISION MISSION DIVIDER */
-
+/* Vision / Mission divider */
 .content-divider {
     width: 45px;
     height: 3px;
-
     background: #f47b08;
-
     margin: 24px 0;
 }
 
 
 /* =====================================
-   9. WHY WORK WITH US
+   6. SERVICES LIST (OUR EXPERTISE TAB)
 ===================================== */
 
 .why-list {
@@ -493,11 +258,9 @@ a {
 .why-item {
     display: flex;
     align-items: flex-start;
-
     gap: 17px;
 
     padding-bottom: 13px;
-
     border-bottom: 1px solid #edf0f1;
 }
 
@@ -506,9 +269,7 @@ a {
     height: 38px;
 
     background: #fff1e3;
-
     color: #f47b08;
-
     border-radius: 50%;
 
     display: grid;
@@ -520,7 +281,6 @@ a {
 
 .why-item h4 {
     color: #073f4d;
-
     font-size: 14px;
     margin-bottom: 4px;
 }
@@ -533,22 +293,20 @@ a {
 
 
 /* =====================================
-   10. CONTACT BUTTON
+   7. "DISCUSS YOUR PROJECT" BUTTON
+   Currently hidden on all screens
 ===================================== */
 
 .about-btn {
     display: inline-flex;
     align-items: center;
-
     gap: 18px;
 
     margin-top: 27px;
-
     padding: 15px 23px;
 
     background: #073f4d;
     color: white;
-
     border-radius: 30px;
 
     font-size: 13px;
@@ -571,97 +329,16 @@ a {
     color: white;
 }
 
-
-/* =====================================
-   11. FOOTER
-===================================== */
-
-.footer {
-    background: #052f3b;
-    color: white;
-
-    padding: 45px 5% 18px;
-}
-
-.footer-content {
-    max-width: 1250px;
-    margin: auto;
-
-    display: grid;
-
-    grid-template-columns: 1.2fr 0.8fr 1fr;
-
-    gap: 45px;
-
-    padding-bottom: 35px;
-}
-
-.footer-logo img {
-    width: 220px;
-    max-width: 100%;
-}
-
-.footer-logo p {
-    font-size: 12px;
-    color: #bdced1;
-    margin-top: 10px;
-}
-
-.footer-links,
-.footer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.footer h3 {
-    font-size: 16px;
-    color: #ff922e;
-    margin-bottom: 8px;
-}
-
-.footer-links a,
-.footer-contact p {
-    font-size: 13px;
-    color: #d1dfe1;
-}
-
-.footer-links a:hover {
-    color: #ff922e;
-}
-
-.copyright {
-    max-width: 1250px;
-    margin: auto;
-
-    text-align: center;
-
-    border-top: 1px solid #ffffff25;
-
-    padding-top: 17px;
-
-    color: #b6c8cb;
-    font-size: 11px;
+.about-section .about-btn {
+    display: none !important;
 }
 
 
 /* =====================================
-   12. TABLET RESPONSIVE
+   8. TABLET
 ===================================== */
 
 @media (max-width: 1050px) {
-
-    .nav-links {
-        gap: 17px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
-    .logo img {
-        width: 190px;
-    }
 
     .about-container {
         gap: 35px;
@@ -684,12 +361,10 @@ a {
 
 
 /* =====================================
-   13. MOBILE RESPONSIVE
+   9. MOBILE
 ===================================== */
 
 @media (max-width: 768px) {
-
-    /* NAVBAR */
 
     .navbar {
         height: 75px;
@@ -699,68 +374,9 @@ a {
         padding: 0 18px;
     }
 
-    .logo img {
-        width: 180px;
-        height: 65px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
     .nav-links {
-        display: none;
-
-        position: absolute;
-
-        top: 75px;
-        left: 0;
-
-        width: 100%;
-
-        padding: 20px;
-
-        background: white;
-
-        flex-direction: column;
-        align-items: stretch;
-
-        gap: 20px;
-
         box-shadow: 0 10px 20px #0002;
     }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-links a {
-        color: #073f4d;
-    }
-
-    .nav-links .quote-btn {
-        text-align: center;
-    }
-
-
-    /* ABOUT HERO */
-
-    .about-hero {
-        min-height: 220px;
-        padding: 45px 22px;
-    }
-
-    .about-hero h1 {
-        font-size: 34px;
-    }
-
-    .about-hero .hero-text {
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-
-    /* ABOUT SECTION */
 
     .about-section {
         padding: 55px 22px;
@@ -770,9 +386,6 @@ a {
         grid-template-columns: 1fr;
         gap: 42px;
     }
-
-
-    /* IMAGE */
 
     .about-image {
         height: 300px;
@@ -790,25 +403,16 @@ a {
         font-size: 28px;
     }
 
-
-    /* CONTENT */
-
     .about-content > h2 {
         font-size: 36px;
         margin-bottom: 22px;
     }
 
-
-    /* TABS */
-
     .about-tabs {
         display: flex;
-
         gap: 8px;
-
         overflow-x: auto;
         padding-bottom: 15px;
-
         scrollbar-width: thin;
     }
 
@@ -818,9 +422,6 @@ a {
         font-size: 11px;
     }
 
-
-    /* TAB TEXT */
-
     .tab-content h3 {
         font-size: 19px;
     }
@@ -829,30 +430,14 @@ a {
         font-size: 13px;
     }
 
-
-    /* FOOTER */
-
-    .footer-content {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-    }
-
-    .footer-logo {
-        grid-column: 1 / -1;
-    }
-
 }
 
 
 /* =====================================
-   14. SMALL MOBILE
+   10. SMALL MOBILE
 ===================================== */
 
 @media (max-width: 420px) {
-
-    .about-hero h1 {
-        font-size: 29px;
-    }
 
     .about-content > h2 {
         font-size: 32px;
@@ -862,25 +447,13 @@ a {
         height: 260px;
     }
 
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-logo {
-        grid-column: auto;
-    }
-
 }
-
 
 
 /* =====================================
-   MOBILE ABOUT SECTION ORDER - FIX
+   11. MOBILE ORDER FIX
+   (heading, tabs, image, then text)
 ===================================== */
-/* HIDE DISCUSS YOUR PROJECT BUTTON ON MOBILE */
-.about-section .about-btn {
-    display: none !important;
-}
 
 @media (max-width: 600px) {
 
@@ -895,7 +468,6 @@ a {
         display: contents;
     }
 
-    /* KNOW MORE ABOUT US - LEFT */
     .about-section .section-tag {
         order: 1;
         text-align: left !important;
@@ -903,7 +475,6 @@ a {
         margin-bottom: 0;
     }
 
-    /* WHO WE ARE - LEFT */
     .about-section .about-content > h2 {
         order: 2;
         text-align: left !important;
@@ -911,7 +482,7 @@ a {
         margin: 0 0 5px;
     }
 
-    /* TABS - ALL THREE IN ONE ROW */
+    /* All three tabs in one row */
     .about-section .about-tabs {
         order: 3;
         display: flex;
@@ -927,14 +498,12 @@ a {
         -ms-overflow-style: none;
     }
 
-    /* HIDE TAB SCROLLBAR */
     .about-section .about-tabs::-webkit-scrollbar {
         display: none !important;
         width: 0;
         height: 0;
     }
 
-    /* TAB BUTTONS */
     .about-section .tab-btn {
         flex: 1 1 0;
         min-width: 0;
@@ -944,7 +513,6 @@ a {
         text-align: center;
     }
 
-    /* IMAGE */
     .about-section .about-image {
         order: 4;
         width: 100%;
@@ -959,16 +527,13 @@ a {
         border-radius: 14px;
     }
 
-    /* TAB CONTENT */
     .about-section .tab-content {
         order: 5;
         width: 100%;
     }
 
-    /* IMAGE LABEL */
     .about-section .image-label {
         left: 0;
     }
 
 }
-

@@ -1,0 +1,151 @@
+/* =====================================================
+   ASMITA DEVELOPERS - ANIMATIONS
+   Place this file in the ROOT folder (next to index.html)
+   ===================================================== */
+
+/* ---------- 1. PAGE-LOAD ENTRANCE (HOME) ---------- */
+
+@keyframes animFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes animFadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes animFadeLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes animFadeRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes animZoomIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* "backwards" fill = element is hidden during the delay, and the
+   animation leaves no leftover transform (hover effects keep working) */
+
+.hero h1 {
+    animation: animFadeUp 1.5s ease 0.3s backwards;
+}
+
+.hero-description {
+    animation: animFadeUp 1.5s ease 0.8s backwards;
+}
+
+.hero-buttons {
+    animation: animFadeUp 1.5s ease 1.3s backwards;
+}
+
+.navbar .logo {
+    animation: animFadeDown 1.3s ease 0.2s backwards;
+}
+
+.navbar .quote-btn {
+    animation: animFadeDown 1.3s ease 0.5s backwards;
+}
+
+
+/* Hero replay: JS adds .hero-reset when hero leaves the screen,
+   removes it when it returns, so the entrance plays again */
+.hero.hero-reset h1,
+.hero.hero-reset .hero-description,
+.hero.hero-reset .hero-buttons {
+    animation: none;
+}
+
+
+/* ---------- 2. SCROLL REVEAL ---------- */
+
+.anim-reveal:not(.in-view) {
+    opacity: 0;
+}
+
+.anim-reveal.in-view {
+    animation-duration: 1.4s;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: backwards;
+    animation-delay: var(--anim-delay, 0s);
+}
+
+.anim-reveal.anim-up.in-view    { animation-name: animFadeUp; }
+.anim-reveal.anim-left.in-view  { animation-name: animFadeLeft; }
+.anim-reveal.anim-right.in-view { animation-name: animFadeRight; }
+.anim-reveal.anim-zoom.in-view  { animation-name: animZoomIn; }
+
+
+/* ---------- 3. HOVER EFFECTS ---------- */
+
+.hero-stats .stat-item {
+    transition: transform 0.3s ease;
+}
+
+.hero-stats .stat-item:hover {
+    transform: translateY(-6px);
+}
+
+.hero-stats .stat-item:hover .stat-icon {
+    animation: animIconPop 0.5s ease;
+}
+
+@keyframes animIconPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.18) rotate(-6deg); }
+    100% { transform: scale(1); }
+}
+
+.why-item {
+    transition: transform 0.3s ease;
+}
+
+.why-item:hover {
+    transform: translateX(8px);
+}
+
+.contact-info-item {
+    transition: transform 0.3s ease;
+}
+
+.contact-info-item:hover {
+    transform: translateX(6px);
+}
+
+
+/* ---------- 4. SCROLL PROGRESS BAR ---------- */
+
+.anim-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: #f47b08;
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 99999;
+    pointer-events: none;
+}
+
+
+/* ---------- 5. RESPECT "REDUCE MOTION" SETTING ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .anim-reveal:not(.in-view) { opacity: 1; }
+    .anim-reveal.in-view,
+    .hero h1,
+    .hero-description,
+    .hero-buttons,
+    .navbar .logo,
+    .navbar .quote-btn {
+        animation: none !important;
+    }
+    .anim-progress { display: none; }
+}

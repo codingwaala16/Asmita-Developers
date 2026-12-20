@@ -16,8 +16,7 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="images/asmita-logo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/asmita-logo.png">
+    <link rel="icon" type="image/png" href="images/asmita-logo.png">
     <link rel="apple-touch-icon" href="images/asmita-logo.png">
 
     <!-- ALL SECTION CSS -->
@@ -27,11 +26,14 @@
     <link rel="stylesheet" href="process/process.css">
     <link rel="stylesheet" href="team/team.css">
     <link rel="stylesheet" href="contact/contact.css">
+    <link rel="stylesheet" href="animations/animations.css">
 
     <style>
         html {
             scroll-behavior: smooth;
             scrollbar-width: none;
+            background: #02171c;
+            overscroll-behavior: none;
         }
 
         body {
@@ -39,6 +41,8 @@
             padding: 0;
             overflow-x: hidden;
             -ms-overflow-style: none;
+            background: #02171c;
+            overscroll-behavior: none;
         }
 
         ::-webkit-scrollbar {
@@ -97,6 +101,9 @@
         <p class="loading-message">Loading Contact...</p>
     </div>
 
+
+    <!-- ANIMATIONS -->
+    <script src="animations/animations.js"></script>
 
     <!-- MAIN WEBSITE LOADER -->
     <script>
@@ -189,29 +196,22 @@
 
             const baseURL = new URL(folder, document.baseURI);
 
-            // Fix src and poster paths
-            element.querySelectorAll("[src], [poster]").forEach(el => {
+            // Fix image paths
+            element.querySelectorAll("[src]").forEach(el => {
 
-                ["src", "poster"].forEach(attr => {
+                const value = el.getAttribute("src");
 
-                    const value = el.getAttribute(attr);
-
-                    if (
-                        value &&
-                        !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
-                    ) {
-                        el.setAttribute(
-                            attr,
-                            new URL(value, baseURL).href
-                        );
-                    }
-
-                });
+                if (
+                    value &&
+                    !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
+                ) {
+                    el.setAttribute("src", new URL(value, baseURL).href);
+                }
 
             });
 
 
-            // Fix data-image paths
+            // Fix data-image paths (About tabs)
             element.querySelectorAll("[data-image]").forEach(el => {
 
                 const value = el.getAttribute("data-image");
@@ -220,57 +220,25 @@
                     value &&
                     !/^(https?:|data:|blob:|\/\/|#)/i.test(value)
                 ) {
-                    el.setAttribute(
-                        "data-image",
-                        new URL(value, baseURL).href
-                    );
+                    el.setAttribute("data-image", new URL(value, baseURL).href);
                 }
 
             });
 
 
-            // Fix srcset paths
-            element.querySelectorAll("[srcset]").forEach(el => {
-
-                const srcset = el.getAttribute("srcset");
-
-                el.setAttribute(
-                    "srcset",
-                    srcset.split(",").map(item => {
-
-                        const parts = item.trim().split(/\s+/);
-
-                        if (
-                            parts[0] &&
-                            !/^(https?:|data:|\/\/)/i.test(parts[0])
-                        ) {
-                            parts[0] = new URL(
-                                parts[0],
-                                baseURL
-                            ).href;
-                        }
-
-                        return parts.join(" ");
-
-                    }).join(", ")
-                );
-
-            });
-
-
             // Fix internal navigation links
+            const routes = {
+                "home.html": "#home",
+                "about.html": "#about",
+                "projects.html": "#projects",
+                "process.html": "#process",
+                "team.html": "#team",
+                "contact.html": "#contact"
+            };
+
             element.querySelectorAll("a[href]").forEach(link => {
 
-                let href = link.getAttribute("href");
-
-                const routes = {
-                    "home.html": "#home",
-                    "about.html": "#about",
-                    "projects.html": "#projects",
-                    "process.html": "#process",
-                    "team.html": "#team",
-                    "contact.html": "#contact"
-                };
+                const href = link.getAttribute("href");
 
                 if (!href) return;
 
@@ -310,12 +278,7 @@
 
                 const html = await response.text();
 
-                const parser = new DOMParser();
-
-                const doc = parser.parseFromString(
-                    html,
-                    "text/html"
-                );
+                const doc = new DOMParser().parseFromString(html, "text/html");
 
                 let elements = [];
 
@@ -349,13 +312,9 @@
 
                 }
 
-
                 if (elements.length === 0) {
-                    throw new Error(
-                        "No section content found in " + section.file
-                    );
+                    throw new Error("No section content found in " + section.file);
                 }
-
 
                 container.innerHTML = "";
 
@@ -368,9 +327,6 @@
                     container.appendChild(clone);
 
                 });
-
-
-                
 
 
                 // Load the section's JavaScript
@@ -387,14 +343,10 @@
                     if (typeof window[functionName] === "function") {
                         window[functionName]();
                     } else {
-                        console.error(
-                            "Initializer not found:",
-                            functionName
-                        );
+                        console.error("Initializer not found:", functionName);
                     }
 
                 });
-
 
             } catch (error) {
 
@@ -412,327 +364,17 @@
         }
 
 
-// ================= NAVBAR AND MOBILE MENU =================
-
-
-function initializeNavbar() {
-
-    const navbar = document.getElementById("navbar");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    const sidebarClose = document.getElementById("sidebarClose");
-
-    // Navbar scroll effect
-    if (navbar) {
-        function updateNavbar() {
-            navbar.classList.toggle("scrolled", window.scrollY > 50);
-        }
-
-        window.addEventListener("scroll", updateNavbar);
-        updateNavbar();
-    }
-
-    // Open mobile menu
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.add("open");
-            menuToggle.classList.add("active");
-            menuToggle.setAttribute("aria-expanded", "true");
-        });
-    }
-
-    // Close button
-    if (sidebarClose && navLinks) {
-        sidebarClose.addEventListener("click", function () {
-            navLinks.classList.remove("open");
-            menuToggle.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    }
-
-    // Close menu after clicking navigation links
-    if (navLinks) {
-        navLinks.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("open");
-                menuToggle.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-        });
-    }
-}
-
-
-
-// ================= ABOUT TABS AND IMAGE SWITCHING =================
-
-function initializeAboutTabs() {
-
-    const aboutWrapper = document.querySelector(
-        "#about .about-wrapper"
-    );
-
-    if (!aboutWrapper) {
-        console.error("About wrapper not found");
-        return;
-    }
-
-    const aboutButtons = aboutWrapper.querySelectorAll(
-        ".tab-btn"
-    );
-
-    const aboutContents = aboutWrapper.querySelectorAll(
-        ".tab-content"
-    );
-
-    const aboutTabImage = aboutWrapper.querySelector(
-        "#aboutTabImage"
-    );
-
-
-    aboutButtons.forEach(button => {
-
-        button.addEventListener("click", function () {
-
-            // Remove active classes
-            aboutButtons.forEach(btn => {
-                btn.classList.remove("active");
-            });
-
-            aboutContents.forEach(content => {
-                content.classList.remove("active");
-            });
-
-
-            // Activate clicked button
-            button.classList.add("active");
-
-
-            // Show selected content
-            const selectedContent = aboutWrapper.querySelector(
-                "#" + button.dataset.tab
-            );
-
-            if (selectedContent) {
-                selectedContent.classList.add("active");
-            }
-
-
-            // Change left image
-            if (aboutTabImage && button.dataset.image) {
-
-                aboutTabImage.src = button.dataset.image;
-
-                // Update alt text
-                aboutTabImage.alt = button.textContent.trim();
-
-            }
-
-        });
-
-    });
-
-}
-
-// ================= PROCESS SCROLL ANIMATION =================
-
-function initializeProcessAnimation() {
-    const processSection = document.querySelector(".process-section");
-
-    if (!processSection) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                // Reset animation
-                processSection.classList.remove("process-visible");
-
-                // Restart animation
-                void processSection.offsetWidth;
-
-                processSection.classList.add("process-visible");
-
-            } else {
-
-                // Section se bahar jaane par animation reset
-                processSection.classList.remove("process-visible");
-
-            }
-
-        });
-    }, {
-        threshold: 0.3
-    });
-
-    observer.observe(processSection);
-}
-
-
-
-
-// ================= TEAM CAROUSEL =================
-
-function initializeTeamCarousel() {
-
-    const carousel = document.querySelector("#team .team-carousel");
-
-    if (!carousel) {
-        console.error("Team carousel not found!");
-        return;
-    }
-
-    if (carousel.dataset.initialized === "true") return;
-
-    const track = carousel.querySelector(".team-track");
-    const cards = Array.from(track.querySelectorAll(".team-card"));
-    const prevBtn = carousel.querySelector(".team-prev");
-    const nextBtn = carousel.querySelector(".team-next");
-   const pagination = document.querySelector("#team .team-pagination");
-
-    if (!track || !cards.length || !prevBtn || !nextBtn || !pagination) {
-        console.error("Team carousel elements missing!");
-        return;
-    }
-
-    carousel.dataset.initialized = "true";
-
-    let currentIndex = 0;
-
-    function getVisibleCards() {
-        if (window.innerWidth <= 600) return 1;
-        if (window.innerWidth <= 1100) return 2;
-        return 4;
-    }
-
-    function updateCarousel() {
-
-        const visibleCards = getVisibleCards();
-        const maxIndex = Math.max(0, cards.length - visibleCards);
-
-        currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
-
-const firstCard = cards[0];
-const currentCard = cards[currentIndex];
-
-const position =
-    currentCard.getBoundingClientRect().left -
-    firstCard.getBoundingClientRect().left;
-
-track.style.transform = `translateX(-${position}px)`;
-
-        prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex === maxIndex;
-
-        pagination.querySelectorAll(".team-dot").forEach((dot, index) => {
-            dot.classList.toggle("active", index === currentIndex);
-        });
-    }
-
-    function createPagination() {
-
-        pagination.innerHTML = "";
-
-        const maxIndex = Math.max(0, cards.length - getVisibleCards());
-
-        for (let i = 0; i <= maxIndex; i++) {
-
-            const dot = document.createElement("span");
-            dot.className = "team-dot";
-
-            dot.addEventListener("click", () => {
-                currentIndex = i;
-                updateCarousel();
-            });
-
-            pagination.appendChild(dot);
-        }
-    }
-
-    nextBtn.addEventListener("click", () => {
-        const maxIndex = Math.max(0, cards.length - getVisibleCards());
-
-        if (currentIndex < maxIndex) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-
-    prevBtn.addEventListener("click", () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
-
-    window.addEventListener("resize", () => {
-        createPagination();
-        updateCarousel();
-    });
-
-    createPagination();
-    updateCarousel();
-
-    console.log("Team carousel initialized successfully!");
-}
-
-
-// ================= CONTACT WHATSAPP =================
-
-function initializeContactWhatsApp() {
-
-    const button = document.getElementById("whatsappSubmit");
-    const form = document.getElementById("contactForm");
-
-    if (!button || !form) return;
-
-    button.addEventListener("click", function () {
-
-        if (!form.reportValidity()) return;
-
-        const name = document.getElementById("contactName").value.trim();
-        const phone = document.getElementById("contactPhone").value.trim();
-        const project = document.getElementById("projectType").value;
-        const email = document.getElementById("contactEmail").value.trim();
-        const message = document.getElementById("contactMessage").value.trim();
-
-        const whatsappMessage =
-`Hello Asmita Developers,
-
-I am interested in your construction services.
-
-Name: ${name}
-Phone: ${phone}
-Project Type: ${project}
-Email: ${email}
-
-Project Requirements:
-${message}
-
-Please contact me regarding my inquiry.
-
-Thank you.`;
-
-        const whatsappURL =
-            "https://wa.me/919833224641?text=" +
-            encodeURIComponent(whatsappMessage);
-
-        window.open(whatsappURL, "_blank");
-    });
-}
-
-
         // ================= INITIALIZE WEBSITE =================
 
         async function initializeWebsite() {
 
             // Load and initialize all sections in order
             for (const section of sections) {
-
                 await loadSection(section);
-
             }
+
+            // Start scroll animations after everything is loaded
+            initializeAnimations();
 
             console.log("Asmita Developers website loaded successfully!");
 
