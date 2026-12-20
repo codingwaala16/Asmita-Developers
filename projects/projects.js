@@ -135,81 +135,83 @@ function initializeProjectPopup() {
 
    const projects = [
 
-    // ================= PROJECT 1 =================
-    {
-        name: "One Avenue",
-        category: "RESIDENTIAL PROJECT",
-        tagline: "Contemporary Living with Thoughtful Design",
-        structure: "G + 7 Floors",
-        type: "Residential Project",
-        location: "Chembur, Mumbai",
-        images: [
-            "images/one-Avenue/chembur-1.png",
-            "images/one-Avenue/chembur-2.png",
-            "images/one-Avenue/chembur-3.png",
-            "images/one-Avenue/chembur-4.png",
-            "images/one-Avenue/chembur-5.png"
-        ]
-    },
 
-    // ================= PROJECT 2 =================
-    {
-        name: "MEPF Infra – Empire Centrum",
-        category: "INDUSTRIAL PROJECT",
-        tagline: "Designed for Modern Businesses",
-        structure: "Industrial Building",
-        type: "Industrial Project",
-        location: "Ambernath (W), Maharashtra",
-        images: [
-            "images/empire-centrum/ambernath-1.png",
-            "images/empire-centrum/ambernath-2.png",
-            "images/empire-centrum/ambernath-3.png",
-            "images/empire-centrum/ambernath-4.png",
-            "images/empire-centrum/ambernath-5.png"
-        ]
-    },
+// ================= PROJECT 1 =================
+{
+    name: "One Avenue",
+    category: "RESIDENTIAL PROJECT",
+    tagline: "Contemporary Residences Designed for Urban Living",
+    structure: "Residential Tower",
+    type: "Residential Project",
+    location: "Chembur, Mumbai, Maharashtra",
+    images: [
+        "images/one-Avenue/chembur-1.png",
+        "images/one-Avenue/chembur-2.png",
+        "images/one-Avenue/chembur-3.png",
+        "images/one-Avenue/chembur-4.png",
+        "images/one-Avenue/chembur-5.png"
+    ]
+},
 
-    // ================= PROJECT 3 =================
-    {
-        name: "Empire Centrum – Chola",
-        category: "INDUSTRIAL PROJECT",
-        tagline: "Built for Modern Infrastructure",
-        structure: "Industrial Building",
-        type: "Industrial Project",
-        location: "Ambernath, Maharashtra",
-        images: [
-            "images/empire-centrum-chola/ambernath-1.png",
-            "images/empire-centrum-chola/ambernath-2.png",
-            "images/empire-centrum-chola/ambernath-3.png",
-            "images/empire-centrum-chola/ambernath-4.png",
-            "images/empire-centrum-chola/ambernath-5.png"
-        ]
-    },
+// ================= PROJECT 2 =================
+{
+    name: "MEPF Infra – Empire Centrum",
+    category: "INDUSTRIAL PROJECT",
+    tagline: "Industrial Infrastructure for Modern Manufacturing",
+    structure: "Industrial Facility",
+    type: "Industrial Project",
+    location: "Empire Industrial Centrum, Ambernath West, Maharashtra",
+    images: [
+        "images/empire-centrum/ambernath-1.png",
+        "images/empire-centrum/ambernath-2.png",
+        "images/empire-centrum/ambernath-3.png",
+        "images/empire-centrum/ambernath-4.png",
+        "images/empire-centrum/ambernath-5.png"
+    ]
+},
 
-    // ================= PROJECT 4 =================
-    {
-        name: "Empire Homes",
-        category: "RESIDENTIAL PROJECT",
-        tagline: "Designed for Modern Living",
-        structure: "Residential Building",
-        type: "Residential Project",
-        location: "Ujjain, Madhya Pradesh",
-        images: [
-            "images/empire-homes/ujjain-1.png",
-            "images/empire-homes/ujjain-2.png",
-            "images/empire-homes/ujjain-3.png",
-            "images/empire-homes/ujjain-4.png",
-            "images/empire-homes/ujjain-5.png"
-        ]
-    },
+// ================= PROJECT 3 =================
+{
+    name: "Empire Centrum – Chola",
+    category: "INDUSTRIAL PROJECT",
+    tagline: "Purpose-Built Industrial Spaces for Business Operations",
+    structure: "Industrial Building",
+    type: "Industrial Project",
+    location: "Empire Industrial Centrum, Ambernath West, Maharashtra",
+    images: [
+        "images/empire-centrum-chola/ambernath-1.png",
+        "images/empire-centrum-chola/ambernath-2.png",
+        "images/empire-centrum-chola/ambernath-3.png",
+        "images/empire-centrum-chola/ambernath-4.png",
+        "images/empire-centrum-chola/ambernath-5.png"
+    ]
+},
+
+// ================= PROJECT 4 =================
+{
+    name: "Empire Homes – Ujjain and Rajgriha",
+    category: "RESIDENTIAL PROJECT",
+    tagline: "Thoughtfully Planned Homes for Comfortable Living",
+    structure: "Residential Building",
+    type: "Residential Project",
+    location: "Empire Industrial Centrum, Ambernath West, Maharashtra",
+    images: [
+        "images/empire-homes/ujjain-1.png",
+        "images/empire-homes/ujjain-2.png",
+        "images/empire-homes/ujjain-3.png",
+        "images/empire-homes/ujjain-4.png",
+        "images/empire-homes/ujjain-5.png"
+    ]
+},
 
 // ================= PROJECT 5 =================
 {
     name: "Empire Homes – Patliputra",
     category: "RESIDENTIAL PROJECT",
-    tagline: "Designed for Modern Living",
+    tagline: "Well-Planned Residences for Modern Family Living",
     structure: "Residential Building",
-    location: "Ambernath, Maharashtra",
+    type: "Residential Project",
+    location: "Empire Industrial Centrum, Ambernath West, Maharashtra",
     images: [
         "images/empire-homes-patliputra/ambernath-1.png",
         "images/empire-homes-patliputra/ambernath-2.png",
@@ -223,9 +225,10 @@ function initializeProjectPopup() {
 {
     name: "XRBIA – Phase 2",
     category: "RESIDENTIAL PROJECT",
-    tagline: "Designed for Contemporary Living",
-    structure: "Residential Building",
-    location: "Hinjewadi, Pune",
+    tagline: "Affordable Urban Homes with Thoughtful Planning",
+    structure: "Residential Apartment Development",
+    type: "Residential Project",
+    location: "Hinjewadi, Pune, Maharashtra",
     images: [
         "images/xrbia-phase-2/pune-1.png",
         "images/xrbia-phase-2/pune-2.png",
@@ -239,9 +242,10 @@ function initializeProjectPopup() {
 {
     name: "Empire Industrial Centrum – Sales Office",
     category: "COMMERCIAL PROJECT",
-    tagline: "Designed for a Modern Business Experience",
-    structure: "Sales Office",
-    location: "Ambernath, Maharashtra",
+    tagline: "A Professional Space for Client Engagement and Business",
+    structure: "Commercial Sales Office",
+    type: "Commercial Project",
+    location: "Empire Industrial Centrum, Ambernath West, Maharashtra",
     images: [
         "images/empire-centrum-sales-office/ambernath-1.png",
         "images/empire-centrum-sales-office/ambernath-2.png",
@@ -250,6 +254,7 @@ function initializeProjectPopup() {
         "images/empire-centrum-sales-office/ambernath-5.png"
     ]
 }
+
 
 ];
 
