@@ -674,10 +674,10 @@
     font-size: 11px;
     font-weight: 400;
     line-height: 1.4;
-
     margin: 0;
 
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
@@ -1515,5 +1515,25 @@
     .modal-close:hover {
         background: #FF7900 !important;
         color: #ffffff !important;
+    }
+}
+
+
+/* FIX: MOBILE PROCESS TIMELINE */
+
+@media (max-width: 600px) {
+    .process-timeline::before {
+        width: 3px;
+        left: 26px;
+    }
+
+    .process-timeline::after {
+        width: 3px !important;
+        left: 26px;
+    }
+
+    .process-section.process-visible .process-timeline::after {
+        width: 3px !important;
+        height: 60%;
     }
 }

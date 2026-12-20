@@ -1,17 +1,14 @@
 
 /* =====================================
-   ASMITA DEVELOPERS
-   PREMIUM WHITE PROCESS SECTION
+   ASMITA DEVELOPERS - PROCESS SECTION
 ===================================== */
 
 .process-section {
-    width: 100%;
     padding: 85px 5% 95px;
     background: #FFFFFF;
     box-sizing: border-box;
     overflow: hidden;
     font-family: Arial, sans-serif;
-    position: relative;
 }
 
 .process-container {
@@ -53,33 +50,27 @@
     gap: 15px;
 }
 
-/* BASE LINE */
-
-.process-timeline::before {
-    content: "";
-    position: absolute;
-    top: 28px;
-    left: 10%;
-    width: 80%;
-    height: 3px;
-    background: #E8EAEC;
-    border-radius: 10px;
-    z-index: 0;
-}
-
-/* ORANGE PROGRESS */
-
+.process-timeline::before,
 .process-timeline::after {
     content: "";
     position: absolute;
     top: 28px;
     left: 10%;
-    width: 0;
     height: 3px;
-    background: linear-gradient(90deg, #F07818, #FFAA55);
     border-radius: 10px;
-    z-index: 1;
+}
+
+.process-timeline::before {
+    width: 80%;
+    background: #E8EAEC;
+    z-index: 0;
+}
+
+.process-timeline::after {
+    width: 0;
+    background: linear-gradient(90deg, #F07818, #FFAA55);
     box-shadow: 0 0 12px rgba(240, 120, 24, 0.20);
+    z-index: 1;
     transition: width 2.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -87,7 +78,7 @@
     width: 60%;
 }
 
-/* PROCESS STEP */
+/* PROCESS STEPS */
 
 .process-step {
     position: relative;
@@ -140,7 +131,7 @@
 
 .process-step.active .process-step-icon {
     background: #FFFFFF;
-    border: 2px solid #F07818;
+    border-color: #F07818;
     color: #F07818;
     box-shadow:
         0 0 0 5px rgba(240, 120, 24, 0.10),
@@ -150,8 +141,6 @@
 /* UPCOMING */
 
 .process-step.upcoming .process-step-icon {
-    background: #FFFFFF;
-    border: 2px solid #D9DEE1;
     color: #87939A;
 }
 
@@ -182,7 +171,7 @@
     transition-delay: 2.2s;
 }
 
-/* STEP HEADING */
+/* STEP CONTENT */
 
 .process-step h3 {
     font-size: 17px;
@@ -192,11 +181,10 @@
     transition: color 0.4s ease;
 }
 
-.process-step.active h3 {
+.process-step.active h3,
+.process-step:hover h3 {
     color: #E87516;
 }
-
-/* DESCRIPTION */
 
 .process-step p {
     max-width: 250px;
@@ -221,29 +209,17 @@
     transition: all 0.35s ease;
 }
 
-/* COMPLETED STATUS */
-
 .process-step.completed .process-status {
     background: #FFF3E9;
     border-color: #F8D6BA;
     color: #D66A12;
 }
 
-/* ACTIVE STATUS */
-
 .process-step.active .process-status {
     background: #F07818;
     border-color: #F07818;
     color: #FFFFFF;
     box-shadow: 0 4px 14px rgba(240, 120, 24, 0.18);
-}
-
-/* UPCOMING STATUS */
-
-.process-step.upcoming .process-status {
-    background: #F3F5F6;
-    border-color: #E4E8EA;
-    color: #7B878D;
 }
 
 /* HOVER EFFECT */
@@ -253,14 +229,9 @@
     box-shadow: 0 8px 22px rgba(240, 120, 24, 0.18);
 }
 
-.process-step:hover h3 {
-    color: #E87516;
-}
-
 /* TABLET */
 
 @media (max-width: 992px) {
-
     .process-section {
         padding: 70px 4%;
     }
@@ -303,7 +274,6 @@
 /* MOBILE */
 
 @media (max-width: 600px) {
-
     .process-section {
         padding: 60px 7%;
     }
@@ -330,24 +300,24 @@
         gap: 34px;
     }
 
-    .process-timeline::before {
-        top: 25px;
-        left: 26px;
-        width: 3px;
-        height: calc(100% - 55px);
-    }
-
+    .process-timeline::before,
     .process-timeline::after {
         top: 25px;
         left: 26px;
         width: 3px;
+    }
+
+    .process-timeline::before {
+        height: calc(100% - 55px);
+    }
+
+    .process-timeline::after {
         height: 0;
         background: linear-gradient(180deg, #F07818, #FFAA55);
         transition: height 2.5s ease;
     }
 
     .process-section.process-visible .process-timeline::after {
-        width: 3px;
         height: 60%;
     }
 
@@ -392,7 +362,6 @@
 /* SMALL MOBILE */
 
 @media (max-width: 380px) {
-
     .process-heading h2 {
         font-size: 24px;
     }
@@ -413,7 +382,6 @@
 }
 
 @keyframes executionPulse {
-
     0%, 100% {
         box-shadow:
             0 0 0 5px rgba(240, 120, 24, 0.10),
@@ -429,13 +397,7 @@
 
 /* ACCESSIBILITY */
 
-.process-step-icon,
-.process-timeline::after {
-    will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
-
     .process-timeline::after,
     .process-step-icon,
     .process-status {
