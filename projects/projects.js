@@ -134,7 +134,8 @@ function initializeProjectPopup() {
     const thumbnails = document.getElementById("modalThumbnails");
 
    const projects = [
-// ================= PROJECT 1 =================
+
+   // ================= PROJECT 1 =================
 {
     name: "One Avenue",
     category: "RESIDENTIAL PROJECT",
@@ -422,6 +423,7 @@ function initializeProjectPopup() {
 }
 
 ];
+
 
     let activeProject = null;
     let activeImage = 0;
