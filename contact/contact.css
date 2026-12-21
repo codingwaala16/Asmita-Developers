@@ -775,3 +775,104 @@
     }
 
 }
+
+/* ================= CAREER OPPORTUNITIES BUTTON ================= */
+
+.career-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-top: 6px;
+    padding: 14px 16px;
+
+    background: rgba(255, 201, 40, 0.08);
+    border: 1px solid rgba(255, 201, 40, 0.55);
+    border-radius: 10px;
+
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.career-btn:hover {
+    background: rgba(255, 201, 40, 0.16);
+    border-color: #FFC928;
+    transform: translateY(-2px);
+}
+
+.career-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.career-btn-left > i {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFC928;
+    color: #101820;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.career-btn-left div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.career-btn-left strong {
+    color: #FFC928;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.career-btn-left span {
+    color: rgba(255, 255, 255, 0.75);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.career-btn-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 201, 40, 0.6);
+    border-radius: 50%;
+    color: #FFC928;
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.career-btn:hover .career-btn-icon {
+    background: #FFC928;
+    color: #101820;
+}
+
+@media (max-width: 500px) {
+    .career-btn {
+        padding: 12px;
+    }
+
+    .career-btn-left span {
+        font-size: 11px;
+    }
+}
