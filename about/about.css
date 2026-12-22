@@ -537,3 +537,42 @@ body {
     }
 
 }
+
+
+/* =====================================
+   12. VISION, MISSION & VALUES
+   Bottom of the image lines up with the end of Values
+===================================== */
+
+@media (min-width: 769px) {
+
+    /* Tighter spacing so three blocks fit beside the image */
+    #vision-info h3 {
+        margin-bottom: 6px;
+    }
+
+    #vision-info p {
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    #vision-info .content-divider {
+        margin: 12px 0;
+    }
+
+    /* Image takes the same height as the text column */
+    .about-container:has(#vision-info.active) {
+        align-items: stretch;
+    }
+
+    .about-container:has(#vision-info.active) .about-image {
+        height: auto;
+        min-height: 490px;
+    }
+
+    .about-container:has(#vision-info.active) .about-image img {
+        position: absolute;
+        inset: 0;
+    }
+
+}

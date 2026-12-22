@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="about/about.css">
     <link rel="stylesheet" href="projects/projects.css">
     <link rel="stylesheet" href="process/process.css">
+    <link rel="stylesheet" href="certifications/certifications.css">
     <link rel="stylesheet" href="team/team.css">
     <link rel="stylesheet" href="contact/contact.css">
     <link rel="stylesheet" href="animations/animations.css">
@@ -91,6 +92,11 @@
         <p class="loading-message">Loading Process...</p>
     </div>
 
+    <!-- CERTIFICATIONS SECTION -->
+    <div id="certifications" class="page-section">
+        <p class="loading-message">Loading Certifications...</p>
+    </div>
+
     <!-- TEAM SECTION -->
     <div id="team" class="page-section">
         <p class="loading-message">Loading Team...</p>
@@ -141,6 +147,13 @@
                 js: "process/process.js",
                 selectors: null,
                 initialize: "initializeProcessAnimation"
+            },
+            {
+                id: "certifications",
+                file: "certifications/certifications.html",
+                js: "certifications/certifications.js",
+                selectors: null,
+                initialize: "initializeCertifications"
             },
             {
                 id: "team",
@@ -232,6 +245,7 @@
                 "about.html": "#about",
                 "projects.html": "#projects",
                 "process.html": "#process",
+                "certifications.html": "#certifications",
                 "team.html": "#team",
                 "contact.html": "#contact"
             };
@@ -250,6 +264,10 @@
 
                 if (href === "#projects.html") {
                     link.setAttribute("href", "#projects");
+                }
+
+                if (href === "#certifications.html") {
+                    link.setAttribute("href", "#certifications");
                 }
 
             });

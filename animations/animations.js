@@ -34,6 +34,10 @@ function initializeAnimations() {
         ["#team .team-carousel",                "up",    false],
         ["#team .team-pagination",              "up",    false],
 
+        // CERTIFICATIONS
+        [".cert-section .cert-intro",           "up",    false],
+        [".cert-section .cert-carousel",        "up",    false],
+
         // CONTACT
         ["#contact .contact-intro",             "up",    false],
         ["#contact .contact-info-item",         "left",  true],

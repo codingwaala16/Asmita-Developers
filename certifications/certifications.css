@@ -1,0 +1,706 @@
+/* =========================================
+   ASMITA DEVELOPERS - CERTIFICATIONS SECTION
+   (same theme as the Projects section)
+========================================= */
+
+.cert-section {
+    position: relative;
+    width: 100%;
+    padding: 75px 5%;
+    background: #023540;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cert-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: #FF7900;
+    clip-path: polygon(0 0, 18% 0, 12% 100%, 0 100%);
+}
+
+.cert-section::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 12px;
+    background: #FF7900;
+    clip-path: polygon(88% 0, 100% 0, 100% 100%, 82% 100%);
+}
+
+
+/* =========================================
+   SHOWCASE LAYOUT
+========================================= */
+
+.cert-showcase {
+    position: relative;
+    z-index: 2;
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+}
+
+
+/* =========================================
+   LEFT INTRO
+========================================= */
+
+.cert-intro {
+    color: #ffffff;
+    max-width: 230px;
+}
+
+.cert-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+}
+
+.cert-label span {
+    width: 35px;
+    height: 2px;
+    background: #FF7900;
+}
+
+.cert-intro h2 {
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0 0 14px;
+}
+
+.cert-intro h2 span {
+    display: block;
+    color: #FF7900;
+}
+
+.cert-intro p {
+    color: #D8E7E8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================
+   CAROUSEL
+   --cert-visible = how many cards are shown
+========================================= */
+
+.cert-carousel {
+    --cert-visible: 4;
+    --cert-gap: 12px;
+
+    position: relative;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.cert-viewport {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px 0;
+}
+
+.cert-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--cert-gap);
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+.cert-card {
+    position: relative;
+    flex: 0 0 calc((100% - (var(--cert-gap) * (var(--cert-visible) - 1))) / var(--cert-visible));
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #10242B;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+    cursor: pointer;
+    outline: none;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.32);
+    border-color: #FF7900;
+}
+
+
+/* CERTIFICATE IMAGE
+   object-fit: contain = the full certificate is always visible.
+   Change to "cover" if you prefer the image to fill the box. */
+
+.cert-image {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #EEF2F3;
+}
+
+.cert-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.cert-card:hover .cert-image img {
+    transform: scale(1.05);
+}
+
+
+/* HOVER ZOOM ICON */
+
+.cert-zoom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 53, 64, 0.55);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.cert-zoom i {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #FF7900;
+    color: #ffffff;
+    font-size: 20px;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+}
+
+.cert-card:hover .cert-zoom,
+.cert-card:focus-visible .cert-zoom {
+    opacity: 1;
+}
+
+.cert-card:hover .cert-zoom i,
+.cert-card:focus-visible .cert-zoom i {
+    transform: scale(1);
+}
+
+
+/* TITLE UNDER IMAGE */
+
+.cert-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 14px 15px;
+    border-top: 2px solid #FF7900;
+}
+
+.cert-card-info strong {
+    display: block;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cert-card-info span {
+    display: block;
+    color: #D8E7E8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.cert-card-info span i {
+    color: #FF7900;
+    margin-right: 4px;
+}
+
+
+/* =========================================
+   CAROUSEL ARROWS
+========================================= */
+
+.cert-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07525D;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.8);
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cert-nav:hover {
+    background: #000000;
+    border-color: #000000;
+}
+
+.cert-prev {
+    left: -20px;
+    transform: translateY(-50%);
+}
+
+.cert-next {
+    right: -20px;
+    transform: translateY(-50%);
+}
+
+
+/* =========================================
+   BIG CERTIFICATE POPUP (LIGHTBOX)
+========================================= */
+
+body.cert-lock {
+    overflow: hidden;
+}
+
+.cert-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cert-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cert-lightbox-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 13, 22, 0.88);
+    backdrop-filter: blur(9px);
+}
+
+.cert-lightbox-figure {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    max-width: min(1100px, 80vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: scale(0.88) translateY(20px);
+    transition: transform 0.35s ease;
+}
+
+.cert-lightbox.active .cert-lightbox-figure {
+    transform: scale(1) translateY(0);
+}
+
+.cert-lightbox-figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 3px solid #FF7900;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+}
+
+/* animation each time the certificate changes */
+
+.cert-lightbox-figure img.cert-swap {
+    animation: certSwap 0.4s ease;
+}
+
+@keyframes certSwap {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.cert-lightbox-figure figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+}
+
+.cert-lightbox-figure figcaption strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cert-lightbox-figure figcaption span {
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #FF7900;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* CLOSE BUTTON */
+
+.cert-lightbox-close {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    z-index: 5;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #FF7900;
+    background: #ffffff;
+    color: #17232E;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cert-lightbox-close:hover {
+    background: #FF7900;
+    color: #ffffff;
+}
+
+
+/* POPUP ARROWS */
+
+.cert-lightbox-arrow {
+    position: relative;
+    z-index: 5;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    margin: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.8);
+    background: rgba(7, 82, 93, 0.9);
+    color: #ffffff;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cert-lightbox-arrow:hover {
+    background: #FF7900;
+    border-color: #FF7900;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .cert-carousel {
+        --cert-visible: 3;
+    }
+
+    .cert-showcase {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .cert-intro h2 {
+        font-size: 29px;
+    }
+
+    .cert-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .cert-carousel {
+        --cert-visible: 2;
+    }
+
+    .cert-section {
+        padding: 55px 6%;
+    }
+
+    .cert-showcase {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .cert-intro {
+        max-width: 500px;
+    }
+
+    .cert-intro h2 {
+        font-size: 32px;
+    }
+
+    .cert-prev {
+        left: -17px;
+    }
+
+    .cert-next {
+        right: -17px;
+    }
+
+    .cert-lightbox-figure {
+        max-width: 78vw;
+    }
+
+    .cert-lightbox-arrow {
+        position: absolute;
+        top: 50%;
+        margin: 0;
+        width: 40px;
+        height: 40px;
+        transform: translateY(-50%);
+    }
+
+    .cert-lightbox-prev {
+        left: 10px;
+    }
+
+    .cert-lightbox-next {
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cert-carousel {
+        --cert-visible: 1;
+    }
+
+    .cert-section {
+        padding: 48px 8%;
+    }
+
+    .cert-intro h2 {
+        font-size: 29px;
+    }
+
+    .cert-carousel {
+        padding: 0 5px;
+    }
+
+    .cert-image {
+        height: 250px;
+    }
+
+    .cert-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 13px;
+    }
+
+    .cert-lightbox {
+        padding: 12px;
+    }
+
+    .cert-lightbox-figure {
+        max-width: 92vw;
+    }
+
+    .cert-lightbox-figure img {
+        max-height: 70vh;
+    }
+
+    .cert-lightbox-figure figcaption {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .cert-lightbox-figure figcaption strong {
+        font-size: 15px;
+    }
+
+    .cert-lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .cert-lightbox-arrow {
+        top: auto;
+        bottom: 22px;
+        transform: none;
+        width: 42px;
+        height: 42px;
+    }
+
+    .cert-lightbox-prev {
+        left: calc(50% - 56px);
+    }
+
+    .cert-lightbox-next {
+        right: calc(50% - 56px);
+    }
+}
+
+/* ===== CERTIFICATIONS: entrance animation (paste at the end) ===== */
+.cert-wait .cert-intro,
+.cert-wait .cert-card { opacity: 0; }
+
+.cert-show .cert-intro { animation: certFromLeft 0.9s ease backwards; }
+.cert-show .cert-card { animation: certRise 0.9s ease 0.2s backwards; }
+.cert-show .cert-card:nth-child(2) { animation-delay: 0.35s; }
+.cert-show .cert-card:nth-child(3) { animation-delay: 0.5s; }
+.cert-show .cert-card:nth-child(4) { animation-delay: 0.65s; }
+
+@keyframes certFromLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+}
+
+@keyframes certRise {
+    from { opacity: 0; transform: translateY(50px) scale(0.9); }
+}
+
+/* ===== Framed certificate cards ===== */
+.cert-card {
+    background: #ffffff;
+    padding: 10px;
+}
+
+.cert-image {
+    height: auto;
+    aspect-ratio: 5 / 7;
+    max-height: 420px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #d9e2e4;
+}
+
+/* Orange corners */
+.cert-card::before,
+.cert-card::after {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border: 4px solid #FF7900;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cert-card::before {
+    top: 0;
+    left: 0;
+    border-width: 4px 0 0 4px;
+    border-radius: 12px 0 0 0;
+}
+
+.cert-card::after {
+    right: 0;
+    bottom: 0;
+    border-width: 0 4px 4px 0;
+    border-radius: 0 0 12px 0;
+}
+
+/* Light sweep on hover */
+.cert-image::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.cert-card:hover .cert-image::after {
+    left: 140%;
+    transition: left 0.8s ease;
+}
+
+/* ===== Premium glow showcase ===== */
+@property --cert-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.cert-section {
+    background: radial-gradient(circle at 65% 50%, #0b6470 0%, #023540 45%, #011a20 100%);
+}
+
+.cert-card {
+    padding: 12px;
+    border: 3px solid transparent;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        conic-gradient(from var(--cert-angle),
+            #b98a3c, #ffe3a3, #FF7900, #b98a3c, #ffe3a3, #FF7900, #b98a3c) border-box;
+    animation: certGlow 5s linear infinite;
+}
+
+/* replaces the plain orange corners */
+.cert-card::before,
+.cert-card::after {
+    display: none;
+}
+
+@keyframes certGlow {
+    to { --cert-angle: 360deg; }
+}
+
+/* keep the scroll entrance together with the glow */
+.cert-show .cert-card {
+    animation: certRise 0.9s ease 0.2s backwards, certGlow 5s linear infinite;
+}
