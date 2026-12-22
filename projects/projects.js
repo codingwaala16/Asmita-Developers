@@ -300,7 +300,7 @@ function initializeProjectPopup() {
 
 // ================= PROJECT 5 =================
 {
-    name: "Empire Homes – Patliputra",
+    name: "Kannauj and Patliputra",
     category: "RESIDENTIAL PROJECT",
     tagline: "Designed for Modern Living",
     statusNote: [
