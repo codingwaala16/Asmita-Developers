@@ -704,3 +704,50 @@ body.cert-lock {
 .cert-show .cert-card {
     animation: certRise 0.9s ease 0.2s backwards, certGlow 5s linear infinite;
 }
+
+/* Reduced Certifications Section Height */
+.cert-section {
+    padding: 45px 5%;
+}
+
+.cert-showcase {
+    gap: 20px;
+}
+
+.cert-viewport {
+    padding: 8px 0;
+}
+
+.cert-image {
+    max-height: 320px;
+}
+
+.cert-card-info {
+    padding: 9px 12px 10px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .cert-section {
+        padding: 35px 6%;
+    }
+
+    .cert-showcase {
+        gap: 20px;
+    }
+
+    .cert-image {
+        max-height: 300px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .cert-section {
+        padding: 30px 8%;
+    }
+
+    .cert-image {
+        max-height: 280px;
+    }
+}

@@ -420,7 +420,51 @@ function initializeProjectPopup() {
         "images/empire-centrum-sales-office/ambernath-4.png",
         "images/empire-centrum-sales-office/ambernath-5.png"
     ]
+},
+
+// ================= PROJECT 8 =================
+{
+    name: "Divya Darshan Villa",
+    category: "RESIDENTIAL PROJECT",
+    tagline: "Elegant Villa Construction with Refined Architectural Detailing",
+    structure: "Villa",
+    type: "Residential Project",
+    location: "Bhorwadi, Narayangaon, Pune, Maharashtra",
+
+    features: [
+
+        {
+            icon: "fa-house",
+            title: "Residential Villa",
+            description: "Independent villa designed for comfortable living."
+        },
+        {
+            icon: "fa-building",
+            title: "Architectural Execution",
+            description: "Precise construction with refined architectural detailing."
+        },
+        {
+            icon: "fa-paint-roller",
+            title: "Interior & Finishing",
+            description: "Elegant interior execution with quality finishes."
+        },
+        {
+            icon: "fa-location-dot",
+            title: "Pune Residential Location",
+            description: "Located in Bhorwadi near Narayangaon, Pune."
+        }
+
+    ],
+
+    images: [
+        "images/villa/villa1.png",
+        "images/villa/villa2.png",
+        "images/villa/villa3.png",
+        "images/villa/villa4.png",
+        "images/villa/villa5.png"
+    ]
 }
+
 
 ];
 

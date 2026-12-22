@@ -624,8 +624,8 @@ a {
         left: auto;
 
         width: min(78vw, 200px);
-        height: 470px;
-        max-height: 100vh;
+        height: 550px;
+        max-height: calc(100dvh - 20px);
 
         display: flex;
         flex-direction: column;
@@ -877,27 +877,28 @@ a {
     }
 
     /* Statistics */
+    /* Compact Mobile Statistics */
 
     .hero-stats {
         width: 95%;
         max-width: 100%;
-
         margin: -15px auto -15px;
     }
 
     .stats-container {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        padding: 12px 5px;
+        min-height: auto;
+        padding: 7px 4px;
     }
 
     .stat-item {
-        gap: 5px;
-        padding: 8px 2px;
+        gap: 4px;
+        padding: 5px 2px;
     }
 
     .stat-icon {
-        font-size: 19px;
-        min-width: 20px;
+        font-size: 17px;
+        min-width: 18px;
     }
 
     .stat-content {
@@ -905,9 +906,9 @@ a {
     }
 
     .stat-content h2 {
-        font-size: 17px;
+        font-size: 16px;
         line-height: 1.1;
-        margin-bottom: 3px;
+        margin-bottom: 2px;
     }
 
     .stat-content p {
@@ -953,11 +954,11 @@ a {
     }
 
     .stat-icon {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .stat-content h2 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .stat-content p {
@@ -1072,5 +1073,35 @@ a {
     /* WHITE HAMBURGER LINES */
     .menu-toggle span {
         background-color: #FFFFFF !important;
+    }
+}
+
+/* Compact Statistics – Laptop View */
+
+@media screen and (min-width: 769px) and (max-width: 1366px) {
+
+    .stats-container {
+        min-height: 95px;
+        padding: 10px 20px;
+    }
+
+    .stat-item {
+        gap: 12px;
+        padding: 8px 12px;
+    }
+
+    .stat-icon {
+        font-size: 30px;
+        min-width: 36px;
+    }
+
+    .stat-content h2 {
+        font-size: 24px;
+        line-height: 1.1;
+        margin-bottom: 4px;
+    }
+
+    .stat-content p {
+        font-size: 12px;
     }
 }

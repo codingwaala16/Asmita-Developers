@@ -95,13 +95,18 @@ function initializeCertifications() {
 
     function showCertificate(i) {
         current = (i + total) % total;
+
         const card = cards[current];
         const img = card.querySelector("img");
+
+        const title = card.dataset.title || img.alt || `Certificate Name ${current + 1}`;
+
         lightImg.src = img.getAttribute("src");
-        lightImg.alt = img.alt;
-        $("certLightTitle").textContent =
-            card.dataset.title || card.querySelector("strong").textContent;
+        lightImg.alt = title;
+
+        $("certLightTitle").textContent = title;
         $("certLightCounter").textContent = `${current + 1} / ${total}`;
+
         lightImg.classList.remove("cert-swap");
         void lightImg.offsetWidth;
         lightImg.classList.add("cert-swap");
