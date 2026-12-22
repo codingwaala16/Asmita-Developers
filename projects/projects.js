@@ -1,4 +1,3 @@
-
 // ================= INFINITE PROJECTS CAROUSEL =================
 
 function initializeProjectsCarousel() {
@@ -304,6 +303,10 @@ function initializeProjectPopup() {
     name: "Empire Homes – Patliputra",
     category: "RESIDENTIAL PROJECT",
     tagline: "Designed for Modern Living",
+    statusNote: [
+        { side: "Left", name: "Kannauj", status: "Ongoing" },
+        { side: "Right", name: "Patliputra", status: "Completed" }
+    ],
     structure: "Residential Building",
     type: "Residential Project",
     location: "Ambernath, Maharashtra",
@@ -420,51 +423,7 @@ function initializeProjectPopup() {
         "images/empire-centrum-sales-office/ambernath-4.png",
         "images/empire-centrum-sales-office/ambernath-5.png"
     ]
-},
-
-// ================= PROJECT 8 =================
-{
-    name: "Divya Darshan Villa",
-    category: "RESIDENTIAL PROJECT",
-    tagline: "Elegant Villa Construction with Refined Architectural Detailing",
-    structure: "Villa",
-    type: "Residential Project",
-    location: "Bhorwadi, Narayangaon, Pune, Maharashtra",
-
-    features: [
-
-        {
-            icon: "fa-house",
-            title: "Residential Villa",
-            description: "Independent villa designed for comfortable living."
-        },
-        {
-            icon: "fa-building",
-            title: "Architectural Execution",
-            description: "Precise construction with refined architectural detailing."
-        },
-        {
-            icon: "fa-paint-roller",
-            title: "Interior & Finishing",
-            description: "Elegant interior execution with quality finishes."
-        },
-        {
-            icon: "fa-location-dot",
-            title: "Pune Residential Location",
-            description: "Located in Bhorwadi near Narayangaon, Pune."
-        }
-
-    ],
-
-    images: [
-        "images/villa/villa1.png",
-        "images/villa/villa2.png",
-        "images/villa/villa3.png",
-        "images/villa/villa4.png",
-        "images/villa/villa5.png"
-    ]
 }
-
 
 ];
 
@@ -531,6 +490,30 @@ function renderProjectFeatures(project) {
 document.getElementById("modalProjectName").textContent = activeProject.name;
 
 document.getElementById("modalTagline").textContent = activeProject.tagline;
+
+// Left / right building status (only for projects that define statusNote)
+const statusNoteBox = document.getElementById("modalStatusNote");
+
+if (statusNoteBox) {
+
+    if (activeProject.statusNote && activeProject.statusNote.length) {
+
+        statusNoteBox.innerHTML = activeProject.statusNote.map(function (item) {
+            return '<span class="modal-status-item ' + item.status.toLowerCase() + '">' +
+                   '<b>' + item.side + ':</b> ' + item.name + ' – ' + item.status +
+                   '</span>';
+        }).join("");
+
+        statusNoteBox.hidden = false;
+
+    } else {
+
+        statusNoteBox.innerHTML = "";
+        statusNoteBox.hidden = true;
+
+    }
+
+}
 
 document.getElementById("modalLocation").textContent = activeProject.location;
 

@@ -1,4 +1,3 @@
-
 /* =========================================
    ASMITA DEVELOPERS - PROJECTS SECTION
 ========================================= */
@@ -1535,5 +1534,110 @@
     .process-section.process-visible .process-timeline::after {
         width: 3px !important;
         height: 60%;
+    }
+}
+
+
+/* =========================================
+   EMPIRE HOMES – TWO BUILDINGS CARD
+   ========================================= */
+
+/* "Ongoing" badge on the top-left */
+.project-status.status-left {
+    left: 12px;
+    right: auto;
+}
+
+/* Left / right building labels, one row above the title */
+.project-card-info > .card-building-labels {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.building-chip {
+    font-style: normal;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #101820;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* "Left: Kannauj – Ongoing | Right: Patliputra – Completed" in the popup */
+.modal-status-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -8px 0 20px;
+}
+
+.modal-status-note[hidden] {
+    display: none;
+}
+
+.modal-status-item {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.modal-status-item.ongoing {
+    background: #F4A51C;
+}
+
+.modal-status-item.completed {
+    background: #15966B;
+}
+
+
+/* =========================================
+   EMPIRE HOMES – MOBILE SIZE / SPACING FIXES
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* popup status pills: no overlap with tagline, smaller to match popup text */
+    .modal-status-note {
+        gap: 6px;
+        margin: 2px 0 10px;
+    }
+
+    .modal-status-item {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    /* card labels */
+    .building-chip {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .modal-status-note {
+        gap: 5px;
+        margin: 2px 0 8px;
+    }
+
+    .modal-status-item {
+        font-size: 9.5px;
+        padding: 4px 9px;
+    }
+
+    .project-card-info > .card-building-labels {
+        margin-bottom: 3px;
     }
 }

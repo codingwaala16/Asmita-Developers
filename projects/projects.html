@@ -1,4 +1,3 @@
-
 <!-- ================= PROJECTS SECTION ================= -->
 
 <section class="projects-section">
@@ -90,8 +89,8 @@
                             <img src="../images/empire-centrum/ambernath-1.png"
                                  alt="MEPF Infra – Empire Centrum">
 
-                            <span class="project-status ongoing">
-                                Ongoing
+                            <span class="project-status na">
+                                NA
                             </span>
 
                             <div class="project-card-overlay"></div>
@@ -180,6 +179,12 @@
                             <img src="../images/empire-homes-patliputra/ambernath-1.png"
                                  alt="Empire Homes – Patliputra">
 
+                            <!-- LEFT TOP BADGE (Kannauj building) -->
+                            <span class="project-status ongoing status-left">
+                                Ongoing
+                            </span>
+
+                            <!-- RIGHT TOP BADGE (Patliputra building) -->
                             <span class="project-status completed">
                                 Completed
                             </span>
@@ -187,13 +192,19 @@
                             <div class="project-card-overlay"></div>
 
                             <div class="project-card-info">
-                                <div>
-                                    <strong>Empire Homes – Patliputra</strong>
-                                    <span>
-                                        <i class="fa-solid fa-location-dot"></i>
-                                        Ambernath, Maharashtra
-                                    </span>
+
+                                <!-- Left label = left building, right label = right building -->
+                                <div class="card-building-labels">
+                                    <em class="building-chip">Kannauj</em>
+                                    <em class="building-chip">Patliputra</em>
                                 </div>
+
+                                <strong>Empire Homes – Patliputra</strong>
+
+                                <span>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Ambernath, Maharashtra
+                                </span>
                             </div>
 
                         </div>
@@ -240,8 +251,8 @@
                             <img src="../images/empire-centrum-sales-office/ambernath-1.png"
                                  alt="Empire Centrum – Sales Office">
 
-                            <span class="project-status completed">
-                                Completed
+                            <span class="project-status na">
+                                NA
                             </span>
 
                             <div class="project-card-overlay"></div>
@@ -252,36 +263,6 @@
                                     <span>
                                         <i class="fa-solid fa-location-dot"></i>
                                         Ambernath, Maharashtra
-                                    </span>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- ================= PROJECT 8 ================= -->
-
-                    <div class="project-card"
-                         data-project="7"
-                         data-category="residential">
-
-                        <div class="project-image">
-
-                            <img src="../images/villa/villa1.png"
-                                 alt="Divya Darshan Villa">
-
-                            <span class="project-status completed">
-                                Completed
-                            </span>
-
-                            <div class="project-card-overlay"></div>
-
-                            <div class="project-card-info">
-                                <div>
-                                    <strong>Divya Darshan Villa</strong>
-                                    <span>
-                                        <i class="fa-solid fa-location-dot"></i>
-                                        Bhorwadi-narayangaon, Pune, Maharashtra
                                     </span>
                                 </div>
                             </div>
@@ -394,6 +375,9 @@
                id="modalTagline">
                 Contemporary Living with Thoughtful Design
             </p>
+
+            <!-- LEFT / RIGHT BUILDING STATUS (shown only for projects that have it) -->
+            <div class="modal-status-note" id="modalStatusNote" hidden></div>
 
             <div class="modal-orange-line"></div>
 
